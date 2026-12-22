@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>季節のデジタルカード | Ban.Tai Education Design</title>
+  <meta name="description" content="正月から大晦日まで、季節の行事に合わせたデザインを選んで自分用のデジタル挨拶カードを作って贈れる超軽量Webサービス。サーバー保存なし、LINEやURL・QRコードで簡単に共有できます。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="季節のデジタルカード | Ban.Tai Education Design">
+  <meta property="og:description" content="正月から大晦日まで、行事ごとのデザインを選んで贈る超軽量インタラクティブ挨拶カード。">
+  <meta property="og:url" content="https://bantai-education-design.github.io/kisetsu-card/">
+  <meta property="og:image" content="https://bantai-education-design.github.io/kisetsu-card/og/studio.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="./core/studio.css?v=1">
+  <script type="module" src="./core/studio.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#studio-editor">カード作成フォームへ移動</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">季</span>
+        <span class="brand-title">季節のデジタルカード</span>
+        <span class="brand-sub">Ban.Tai Education Design</span>
+      </a>
+      <a class="home-link" href="https://bantai-education-design.github.io/">公式HPへ</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="hero-eyebrow">年間を通じて贈れる、軽やかな季節の便り</p>
+      <h1 id="page-title">2回のタップでひらく、<br>あなただけの季節カード</h1>
+      <p class="hero-lead">行事とデザインを選んで、お名前と一言を添えるだけ。入力内容はURLの中だけに収まり、サーバーには一切保存されません。スマートフォンでも軽く開き、LINE・URLコピー・QRコードですぐに届けられます。</p>
+    </section>
+
+    <section class="wrap section" aria-labelledby="ready-heading">
+      <div class="section-head">
+        <h2 id="ready-heading">1. 今すぐ作れる行事</h2>
+        <p class="section-note">年末年始の3行事・各3デザイン（計9種類）を公開中です。</p>
+      </div>
+      <div id="ready-events" class="ready-grid" role="group" aria-label="行事を選択"></div>
+    </section>
+
+    <section id="studio-editor" class="wrap section" aria-labelledby="editor-heading">
+      <div class="section-head">
+        <h2 id="editor-heading">2. デザインとメッセージを選ぶ</h2>
+        <p class="section-note">入力内容は右のプレビューにすぐ反映されます。</p>
+      </div>
+
+      <div class="studio-grid">
+        <div class="panel">
+          <div class="field">
+            <div class="field-label">デザイン（3種類）</div>
+            <div id="design-options" class="design-grid" role="group" aria-label="デザインを選択"></div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="sender-input">
+              <span>送り主のお名前</span>
+              <span id="sender-count" class="field-count">0/24</span>
+            </label>
+            <input id="sender-input" class="text-input" type="text" maxlength="24" placeholder="例：山田 太郎" autocomplete="name">
+            <p class="help">カードの封や最後のメッセージに表示されます（未入力でも作成できます）。</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="recipient-input">
+              <span>宛名（任意）</span>
+              <span id="recipient-count" class="field-count">0/20</span>
+            </label>
+            <input id="recipient-input" class="text-input" type="text" maxlength="20" placeholder="例：田中 花子">
+            <p class="help">入力すると「〇〇さんへ」と添えられます。</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="message-select">定型メッセージ</label>
+            <select id="message-select" class="select-input"></select>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="custom-message-input">
+              <span>自分の言葉で添える（任意）</span>
+              <span id="custom-count" class="field-count">0/80</span>
+            </label>
+            <textarea id="custom-message-input" class="text-area" maxlength="80" placeholder="入力すると定型メッセージの代わりに表示されます（URLリンクは自動で除外されます）"></textarea>
+          </div>
+
+          <div class="share-panel" aria-label="共有方法">
+            <a id="line-share-btn" class="btn btn-line" target="_blank" rel="noopener noreferrer">LINEで送る</a>
+            <div class="btn-row">
+              <button id="copy-url-btn" class="btn btn-ink" type="button">URLをコピー</button>
+              <button id="qr-open-btn" class="btn btn-outline" type="button">QRコードを表示</button>
+            </div>
+            <button id="native-share-btn" class="btn btn-outline" type="button" hidden>スマートフォンの共有メニュー</button>
+            <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+            <div>
+              <div class="field-label" style="font-size:12px;margin-bottom:4px;">完成したカードのURL</div>
+              <div id="share-url-box" class="url-box" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="preview-panel" aria-label="プレビュー">
+          <div class="preview-meta">
+            <span id="preview-label">読み込み中...</span>
+            <a id="open-full-link" class="home-link" target="_blank" rel="noopener noreferrer">全画面で開く</a>
+          </div>
+          <div class="preview-frame-shell">
+            <iframe id="preview-frame" class="preview-frame" title="作成したデジタルカードのプレビュー" loading="eager"></iframe>
+          </div>
+          <p class="help" style="text-align:center;">プレビュー内の光る輪を2回タップして、実際の動きを体験できます。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="calendar-heading">
+      <div class="section-head">
+        <h2 id="calendar-heading">年間行事カレンダー（全14行事予定）</h2>
+        <p class="section-note">正月から大晦日まで順次追加します。追加してもカード1枚あたりの重さは変わりません。</p>
+      </div>
+      <div id="calendar-grid" class="calendar-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>Ban.Tai Education Design 季節のデジタルカード</div>
+      <div>お名前やメッセージはURLに含める仕組みのため、サーバーには保存しません。共有URLを知っている方のみが閲覧できます。</div>
+      <div>匿名利用統計（Googleアナリティクス）には行事・デザイン・共有手段のみを記録し、お名前や自由入力文は一切送信しません。</div>
+    </div>
+  </footer>
+
+  <dialog id="qr-dialog" class="qr-dialog" aria-labelledby="qr-dialog-title">
+    <h3 id="qr-dialog-title">カードのQRコード</h3>
+    <p class="help">おたより・年賀状・掲示物などに添えて、スマートフォンで開いてもらえます。</p>
+    <canvas id="qr-canvas" class="qr-canvas"></canvas>
+    <div class="btn-row">
+      <a id="qr-save-link" class="btn btn-ink" download="kisetsu-card.png">画像を保存</a>
+      <button id="qr-close-btn" class="btn btn-outline" type="button">閉じる</button>
+    </div>
+  </dialog>
+</body>
+</html>

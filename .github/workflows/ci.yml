@@ -1,0 +1,29 @@
+name: 季節のデジタルカード CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 単体・QR・転送量予算・規約テスト
+        run: node --test tests/params.test.mjs tests/qr.test.mjs tests/budget.test.mjs
+      - name: Playwright 導入
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --no-save playwright-core@1.55.0
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright-core" install --with-deps chromium
+      - name: E2E・XSS・減速設定・GA4非送信チェック
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node tests/e2e-visual.mjs
