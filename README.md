@@ -1,0 +1,43 @@
+# 季節のデジタルカード（Ban.Tai Education Design）
+
+正月から大晦日まで、季節の行事に合わせたデザインを選び、2段階のタップ演出つきの挨拶カードを作って贈れる超軽量Webサービスです。
+
+- 公開予定URL: https://bantai-education-design.github.io/kisetsu-card/
+- 全体計画・設計方針: [docs/PLAN.md](docs/PLAN.md)
+- 開発・検証ルール: [AGENTS.md](AGENTS.md)
+
+## 主な特徴
+
+- サーバー・データベース不要：送り主名・宛名・メッセージはURLクエリで完結し、サーバーに個人情報を保存しません。
+- 超軽量設計：外部フレームワーク・動画・音声を使わず、SVG＋CSS＋単一2D Canvasで描画します。受信ページの初期転送量は80KB以下を予算上限としています。
+- オンデマンド読み込み：URLで指定された1行事・1デザインのみを動的 `import()` し、将来デザインが増えても1ページあたりの重さは変わりません。
+- 多様な共有手段：LINE共有、URLコピー、Web Share API、純JS生成のQRコード（クリック時のみ遅延読み込み・PNG保存対応）。
+- 配慮設計：`prefers-reduced-motion` 自動尊重、動きを止めるボタン、キーボード操作対応、GA4本人除外およびPII非送信。
+
+## Phase 1 実装対象（9デザイン）
+
+- クリスマス（`e/christmas/`）：オーロラ聖夜／キャンドル暖炉／雪だるまと聖夜
+- 大晦日（`e/new-years-eve/`）：静寂の除夜の鐘／和紙と水引／ほっこり年越し
+- お正月（`e/new-year/`）：初日の出と富士／紺金・和モダン賀正／福だるまとおみくじ
+
+春の卒業・入学をはじめとする年間14行事の拡充計画は [docs/PLAN.md](docs/PLAN.md) を参照してください。
+
+## ローカル確認方法
+
+```bash
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+ブラウザで `http://127.0.0.1:8765/` を開きます。
+
+## テスト実行方法
+
+```bash
+node --test tests/params.test.mjs tests/qr.test.mjs tests/budget.test.mjs
+```
+
+Playwright E2E・視覚確認は `tests/e2e-visual.mjs` を参照してください。
+
+## GitHub Pages 初回公開手順（Phase 1 マージ後）
+
+リポジトリの Settings → Pages で Source を GitHub Actions（または Deploy from a branch: `main` / `/ (root)`）に設定すると、`https://bantai-education-design.github.io/kisetsu-card/` で公開されます。
