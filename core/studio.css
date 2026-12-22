@@ -1,0 +1,624 @@
+/* Ban.Tai 季節のデジタルカード 作成スタジオCSS（和紙調 #fbfaf6 × 濃紺 #102b43 × 金 #aa7c36） */
+:root {
+  --ink: #102b43;
+  --ink-soft: #43576b;
+  --gold: #aa7c36;
+  --gold-soft: #f3e8d2;
+  --paper: #fbfaf6;
+  --surface: #ffffff;
+  --line: #e4ded0;
+  --line-green: #06c755;
+  --radius: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Noto Sans JP", system-ui, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--ink);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--ink);
+  color: #fff;
+  padding: 8px 14px;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+/* ヘッダー */
+.site-header {
+  position: relative;
+  z-index: 20;
+  background: rgba(251, 250, 246, 0.96);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  width: min(1160px, 92%);
+  margin: 0 auto;
+  padding: 12px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: #f6d57a;
+  display: inline-grid;
+  place-items: center;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+  font-weight: 700;
+  font-size: 14px;
+  flex: 0 0 auto;
+  align-self: center;
+}
+
+.brand-title {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(16px, 2.2vw, 20px);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.home-link {
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 14px;
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+.home-link:hover {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+/* ヒーロー */
+.hero {
+  width: min(1160px, 92%);
+  margin: 0 auto;
+  padding: clamp(28px, 4.5vw, 48px) 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-eyebrow {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+
+.hero h1 {
+  margin: 0 0 12px;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+  font-size: clamp(26px, 4vw, 40px);
+  line-height: 1.38;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+}
+
+.hero-lead {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--ink-soft);
+  font-size: clamp(14px, 1.8vw, 16px);
+}
+
+/* 共通セクション */
+.wrap {
+  width: min(1160px, 92%);
+  margin: 0 auto;
+}
+
+.section {
+  padding: 26px 0;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+  font-size: clamp(19px, 2.6vw, 24px);
+  letter-spacing: 0.03em;
+}
+
+.section-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* 今すぐ使える行事ピル */
+.ready-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.event-tab {
+  appearance: none;
+  text-align: left;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 16px;
+  cursor: pointer;
+  color: var(--ink);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  display: grid;
+  gap: 6px;
+}
+
+.event-tab:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+
+.event-tab[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: 0 10px 26px rgba(16, 43, 67, 0.12);
+  background: linear-gradient(180deg, #fffdf8 0%, #f5efe2 100%);
+}
+
+.event-tab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.event-month {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.event-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #f6d57a;
+}
+
+.event-title {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.event-sub {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* 作成スタジオ2カラム */
+.studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 8px 26px rgba(16, 43, 67, 0.05);
+}
+
+.field {
+  margin-bottom: 18px;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.field-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 7px;
+  color: var(--ink);
+}
+
+.field-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.design-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.design-card {
+  appearance: none;
+  border: 1.5px solid var(--line);
+  background: #fdfcf9;
+  border-radius: 12px;
+  padding: 10px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  display: grid;
+  gap: 6px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.design-card[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: #f5efe2;
+  box-shadow: 0 6px 16px rgba(16, 43, 67, 0.1);
+}
+
+.swatch {
+  display: flex;
+  height: 28px;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid rgba(16, 43, 67, 0.1);
+}
+
+.swatch span {
+  flex: 1;
+}
+
+.design-name {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.design-style {
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+.text-input,
+.text-area,
+.select-input {
+  width: 100%;
+  border: 1.5px solid #cfd6df;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.text-area {
+  resize: vertical;
+  min-height: 76px;
+}
+
+.text-input:focus,
+.text-area:focus,
+.select-input:focus,
+.event-tab:focus-visible,
+.design-card:focus-visible,
+.btn:focus-visible,
+.home-link:focus-visible {
+  outline: 3px solid #2b6cb0;
+  outline-offset: 2px;
+}
+
+.help {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+/* 共有アクション */
+.share-panel {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.btn {
+  appearance: none;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-line {
+  background: var(--line-green);
+  color: #fff;
+}
+
+.btn-ink {
+  background: var(--ink);
+  color: #f6d57a;
+}
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid #cbd2dc;
+}
+
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.url-box {
+  width: 100%;
+  max-height: 74px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  background: #f8f6f0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  word-break: break-all;
+}
+
+.copy-status {
+  margin: 0;
+  min-height: 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1b6f4a;
+}
+
+/* プレビューカラム */
+.preview-panel {
+  position: sticky;
+  top: 76px;
+  display: grid;
+  gap: 12px;
+}
+
+.preview-frame-shell {
+  width: 100%;
+  aspect-ratio: 390 / 610;
+  max-width: 390px;
+  margin: 0 auto;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 6px solid #102b43;
+  background: #0b1e3b;
+  box-shadow: 0 18px 40px rgba(16, 43, 67, 0.18);
+}
+
+.preview-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.preview-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* QRモーダル */
+.qr-dialog {
+  border: 0;
+  border-radius: 18px;
+  padding: 22px;
+  max-width: min(360px, 92vw);
+  width: 100%;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(16, 43, 67, 0.35);
+  text-align: center;
+}
+
+.qr-dialog::backdrop {
+  background: rgba(16, 43, 67, 0.62);
+}
+
+.qr-dialog h3 {
+  margin: 0 0 8px;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+}
+
+.qr-canvas {
+  display: block;
+  margin: 12px auto;
+  width: min(240px, 70vw);
+  height: auto;
+  image-rendering: pixelated;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+/* 年間カレンダー一覧 */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.cal-card {
+  border-radius: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: grid;
+  gap: 5px;
+}
+
+.cal-card.is-ready {
+  border-color: var(--gold);
+  cursor: pointer;
+}
+
+.cal-card.is-planned {
+  opacity: 0.88;
+}
+
+.cal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.cal-status {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #ebe6da;
+  color: #4f5d6c;
+}
+
+.cal-card.is-ready .cal-status {
+  background: #102b43;
+  color: #f6d57a;
+}
+
+.cal-title {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.cal-designs {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+/* フッター */
+.site-footer {
+  margin-top: 32px;
+  border-top: 1px solid var(--line);
+  padding: 24px 0 36px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.footer-inner {
+  width: min(1160px, 92%);
+  margin: 0 auto;
+  display: grid;
+  gap: 6px;
+}
+
+@media (max-width: 900px) {
+  .studio-grid {
+    grid-template-columns: 1fr;
+  }
+  .preview-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 680px) {
+  .brand-sub {
+    display: none;
+  }
+  .ready-grid,
+  .design-grid {
+    grid-template-columns: 1fr;
+  }
+  .btn-row {
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    padding: 16px;
+  }
+  .preview-frame-shell {
+    aspect-ratio: 360 / 560;
+    border-width: 4px;
+  }
+}
