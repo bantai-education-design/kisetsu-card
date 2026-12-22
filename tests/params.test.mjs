@@ -65,8 +65,12 @@ test('sanitizeLine enforces max length and trims whitespace', () => {
   assert.equal(s.length, LIMITS.sender);
 });
 
-test('recommended event switches smoothly across year-end season', () => {
+test('recommended event switches smoothly across winter and spring seasons', () => {
   assert.equal(getRecommendedEvent(new Date('2026-12-22T12:00:00+09:00')).id, 'christmas');
   assert.equal(getRecommendedEvent(new Date('2026-12-29T12:00:00+09:00')).id, 'new-years-eve');
   assert.equal(getRecommendedEvent(new Date('2027-01-02T12:00:00+09:00')).id, 'new-year');
+  assert.equal(getRecommendedEvent(new Date('2027-02-03T12:00:00+09:00')).id, 'setsubun');
+  assert.equal(getRecommendedEvent(new Date('2027-03-02T12:00:00+09:00')).id, 'hinamatsuri');
+  assert.equal(getRecommendedEvent(new Date('2027-03-18T12:00:00+09:00')).id, 'graduation');
+  assert.equal(getRecommendedEvent(new Date('2027-04-06T12:00:00+09:00')).id, 'entrance');
 });

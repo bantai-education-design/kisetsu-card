@@ -93,6 +93,9 @@ async function run() {
     if (SHOT_DIR) await page.screenshot({ path: path.join(SHOT_DIR, 'studio-1440-qr.png') });
     await page.click('#qr-close-btn');
     if (SHOT_DIR) await page.screenshot({ path: path.join(SHOT_DIR, 'studio-1440.png'), fullPage: true });
+    await page.click('.event-tab[data-event-id="graduation"]');
+    await page.waitForTimeout(300);
+    if (SHOT_DIR) await page.screenshot({ path: path.join(SHOT_DIR, 'studio-grad-1440.png'), fullPage: true });
     summary.checksPassed++;
 
     for (const width of [390, 320]) {

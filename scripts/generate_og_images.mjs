@@ -128,6 +128,119 @@ const CARDS = [
       <path d="M206 364 C206 342 238 326 266 340 C290 322 332 326 356 346 L356 364 Z" fill="#fff3dd" opacity="0.92"/>
     </svg>`,
   },
+  {
+    file: 'setsubun.jpg',
+    bg: 'radial-gradient(circle at 75% 28%, #6d3124 0%, #3a1915 56%, #1f0f0f 100%)',
+    accent: '#f4cf78',
+    eyebrow: '二月の季節カード',
+    title: '節分カード',
+    desc: '木の升と福の扇をタップして、<br>たくさんの福と笑顔を。',
+    textColor: '#fcf6ea',
+    subColor: '#ebd7c8',
+    motif: `<svg viewBox="0 0 360 420" width="330" height="385" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="180" cy="210" r="142" fill="rgba(244,207,120,0.14)"/>
+      <g fill="#f2d394" stroke="#8a5f28" stroke-width="2">
+        <circle cx="128" cy="126" r="11"/><circle cx="164" cy="96" r="11"/><circle cx="204" cy="102" r="12"/><circle cx="236" cy="134" r="11"/>
+      </g>
+      <rect x="92" y="156" width="176" height="146" rx="8" fill="#dfb678" stroke="#7c5222" stroke-width="4"/>
+      <rect x="136" y="186" width="88" height="86" rx="6" fill="#a63128" stroke="#f4cf78" stroke-width="3"/>
+      <text x="180" y="247" text-anchor="middle" fill="#fff5da" font-family="Noto Serif CJK JP, serif" font-size="50" font-weight="700">福</text>
+    </svg>`,
+  },
+  {
+    file: 'hinamatsuri.jpg',
+    bg: 'radial-gradient(circle at 75% 26%, #944462 0%, #5c253b 56%, #331320 100%)',
+    accent: '#ffe0a3',
+    eyebrow: '三月の季節カード',
+    title: 'ひな祭り<br>カード',
+    desc: 'ぼんぼりに灯りをともして、<br>あたたかな桃の節句を。',
+    textColor: '#fff7fa',
+    subColor: '#f2d9e2',
+    motif: `<svg viewBox="0 0 360 420" width="330" height="385" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="hm-og-g" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff0b0" stop-opacity="0.9"/><stop offset="100%" stop-color="#f7b768" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="96" cy="140" r="68" fill="url(#hm-og-g)"/>
+      <circle cx="264" cy="140" r="68" fill="url(#hm-og-g)"/>
+      <circle cx="96" cy="140" r="30" fill="#fff6e0" stroke="#e0a65c" stroke-width="3"/>
+      <circle cx="264" cy="140" r="30" fill="#fff6e0" stroke="#e0a65c" stroke-width="3"/>
+      <polygon points="180,268 292,308 180,348 68,308" fill="#8dc792"/>
+      <polygon points="180,234 278,268 180,302 82,268" fill="#fffdf8"/>
+      <polygon points="180,198 264,230 180,262 96,230" fill="#f7a8c2"/>
+    </svg>`,
+  },
+  {
+    file: 'graduation.jpg',
+    bg: 'radial-gradient(circle at 76% 24%, #2c5585 0%, #142c4d 56%, #091629 100%)',
+    accent: '#f5d27a',
+    eyebrow: '三月の門出カード',
+    title: '卒業・修了<br>カード',
+    desc: '桜を咲かせて証書筒をひらく、<br>門出を祝うお祝いの便り。',
+    textColor: '#fffaf8',
+    subColor: '#d9e3f0',
+    motif: `<svg viewBox="0 0 360 420" width="330" height="385" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(132,126)">
+        <circle cx="0" cy="-24" r="16" fill="#f8bfd2"/><circle cx="23" cy="-7" r="16" fill="#f8bfd2"/>
+        <circle cx="14" cy="19" r="16" fill="#f8bfd2"/><circle cx="-14" cy="19" r="16" fill="#f8bfd2"/>
+        <circle cx="-23" cy="-7" r="16" fill="#f8bfd2"/><circle cx="0" cy="0" r="8" fill="#f5d27a"/>
+      </g>
+      <g transform="translate(238,108) scale(0.76)">
+        <circle cx="0" cy="-24" r="16" fill="#fde0ea"/><circle cx="23" cy="-7" r="16" fill="#fde0ea"/>
+        <circle cx="14" cy="19" r="16" fill="#fde0ea"/><circle cx="-14" cy="19" r="16" fill="#fde0ea"/>
+        <circle cx="-23" cy="-7" r="16" fill="#fde0ea"/><circle cx="0" cy="0" r="8" fill="#f5d27a"/>
+      </g>
+      <g transform="translate(216,178) scale(0.58)">
+        <circle cx="0" cy="-24" r="16" fill="#f5a6bf"/><circle cx="23" cy="-7" r="16" fill="#f5a6bf"/>
+        <circle cx="14" cy="19" r="16" fill="#f5a6bf"/><circle cx="-14" cy="19" r="16" fill="#f5a6bf"/>
+        <circle cx="-23" cy="-7" r="16" fill="#f5a6bf"/><circle cx="0" cy="0" r="8" fill="#f5d27a"/>
+      </g>
+      <g fill="#f7b4ca" opacity="0.88">
+        <ellipse cx="82" cy="198" rx="9" ry="4.5" transform="rotate(-26 82 198)"/>
+        <ellipse cx="292" cy="186" rx="9" ry="4.5" transform="rotate(24 292 186)"/>
+        <ellipse cx="162" cy="212" rx="7" ry="3.5" transform="rotate(18 162 212)"/>
+      </g>
+      <rect x="64" y="256" width="232" height="52" rx="26" fill="#182e4d" stroke="#f0cc75" stroke-width="4"/>
+      <ellipse cx="274" cy="282" rx="18" ry="26" fill="#294872" stroke="#f0cc75" stroke-width="3"/>
+      <rect x="158" y="252" width="44" height="60" fill="#c9465a"/>
+      <rect x="175" y="252" width="10" height="60" fill="#f5d27a"/>
+    </svg>`,
+  },
+  {
+    file: 'entrance.jpg',
+    bg: 'radial-gradient(circle at 76% 24%, #2e7bb8 0%, #1d4c7a 56%, #112d4a 100%)',
+    accent: '#ffe38e',
+    eyebrow: '四月の門出カード',
+    title: '入学・新生活<br>カード',
+    desc: '新しい春の一歩を祝う、<br>明るい応援の便りを。',
+    textColor: '#fffdf9',
+    subColor: '#d9ecfc',
+    motif: `<svg viewBox="0 0 360 420" width="330" height="385" xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(86,104) scale(0.72)">
+        <circle cx="0" cy="-24" r="16" fill="#fbd2df"/><circle cx="23" cy="-7" r="16" fill="#fbd2df"/>
+        <circle cx="14" cy="19" r="16" fill="#fbd2df"/><circle cx="-14" cy="19" r="16" fill="#fbd2df"/>
+        <circle cx="-23" cy="-7" r="16" fill="#fbd2df"/><circle cx="0" cy="0" r="8" fill="#ffe38e"/>
+      </g>
+      <g transform="translate(278,94) scale(0.84)">
+        <circle cx="0" cy="-24" r="16" fill="#f8bfd2"/><circle cx="23" cy="-7" r="16" fill="#f8bfd2"/>
+        <circle cx="14" cy="19" r="16" fill="#f8bfd2"/><circle cx="-14" cy="19" r="16" fill="#f8bfd2"/>
+        <circle cx="-23" cy="-7" r="16" fill="#f8bfd2"/><circle cx="0" cy="0" r="8" fill="#ffe38e"/>
+      </g>
+      <g fill="#f7c4d6" opacity="0.88">
+        <ellipse cx="64" cy="216" rx="9" ry="4.5" transform="rotate(-24 64 216)"/>
+        <ellipse cx="304" cy="238" rx="9" ry="4.5" transform="rotate(28 304 238)"/>
+        <ellipse cx="294" cy="166" rx="7" ry="3.5" transform="rotate(-14 294 166)"/>
+      </g>
+      <rect x="104" y="168" width="152" height="148" rx="24" fill="#d9453c" stroke="#fff3e0" stroke-width="4"/>
+      <rect x="118" y="168" width="124" height="118" rx="18" fill="#e8584e"/>
+      <line x1="138" y1="170" x2="138" y2="280" stroke="#f7b29c" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.65"/>
+      <line x1="222" y1="170" x2="222" y2="280" stroke="#f7b29c" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.65"/>
+      <rect x="162" y="264" width="36" height="34" rx="8" fill="#f5d27a"/>
+      <circle cx="180" cy="281" r="6" fill="#c99528"/>
+      <path d="M138 168 C138 134 222 134 222 168" fill="none" stroke="#a62c24" stroke-width="10" stroke-linecap="round"/>
+    </svg>`,
+  },
 ];
 
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'kc-og-'));

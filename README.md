@@ -2,7 +2,7 @@
 
 正月から大晦日まで、季節の行事に合わせたデザインを選び、2段階のタップ演出つきの挨拶カードを作って贈れる超軽量Webサービスです。
 
-- 公開予定URL: https://bantai-education-design.github.io/kisetsu-card/
+- 公開URL: https://bantai-education-design.github.io/kisetsu-card/
 - 全体計画・設計方針: [docs/PLAN.md](docs/PLAN.md)
 - 開発・検証ルール: [AGENTS.md](AGENTS.md)
 
@@ -14,13 +14,17 @@
 - 多様な共有手段：LINE共有、URLコピー、Web Share API、純JS生成のQRコード（クリック時のみ遅延読み込み・PNG保存対応）。
 - 配慮設計：`prefers-reduced-motion` 自動尊重、動きを止めるボタン、キーボード操作対応、GA4本人除外およびPII非送信。
 
-## Phase 1 実装対象（9デザイン）
+## 収録行事（冬・春の7行事・計22デザイン）
 
+- お正月（`e/new-year/`）：初日の出と富士／紺金・和モダン賀正／福だるまとおみくじ
+- 節分（`e/setsubun/`）：伝統和柄／かわいい鬼とおたふく／シンプル福来
+- ひな祭り（`e/hinamatsuri/`）：雅和紙／桃色ほっこり／シンプル春の祝い
+- 卒業・修了（`e/graduation/`）：満開の桜／紺金・上質／黒板と桜／シンプル祝福
+- 入学・進級・新生活（`e/entrance/`）：桜と青空／和モダン祝い／かわいい新一年生
 - クリスマス（`e/christmas/`）：オーロラ聖夜／キャンドル暖炉／雪だるまと聖夜
 - 大晦日（`e/new-years-eve/`）：静寂の除夜の鐘／和紙と水引／ほっこり年越し
-- お正月（`e/new-year/`）：初日の出と富士／紺金・和モダン賀正／福だるまとおみくじ
 
-春の卒業・入学をはじめとする年間14行事の拡充計画は [docs/PLAN.md](docs/PLAN.md) を参照してください。
+夏・秋を含む年間14行事の拡充計画は [docs/PLAN.md](docs/PLAN.md) を参照してください。
 
 ## ローカル確認方法
 

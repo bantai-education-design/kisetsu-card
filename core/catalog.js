@@ -44,10 +44,21 @@ export const EVENTS = [
     title: '節分',
     shortTitle: '節分',
     subtitle: '福を招く、遊び心ある季節のカード',
-    status: 'planned',
+    status: 'ready',
     accent: '#9c4221',
     bgTint: 'linear-gradient(135deg, #fdf2e9 0%, #f5dec9 100%)',
-    plannedDesigns: ['伝統和柄', 'かわいい鬼とおたふく', 'シンプル福来'],
+    defaultMessage: 0,
+    messages: [
+      'たくさんの福と、あたたかな笑顔が訪れますように。',
+      '寒さに負けず、元気いっぱいの春を迎えられますように。',
+      'ご家族皆さまが健やかで、穏やかな毎日を過ごせますように。',
+      '季節の節目に、感謝と応援の気持ちを込めて贈ります。',
+    ],
+    designs: [
+      { id: 'traditional-wagara', name: '伝統和柄', style: '王道・上質', swatch: ['#361a16', '#f2ca70', '#a63426'] },
+      { id: 'cute-oni-otafuku', name: 'かわいい鬼とおたふく', style: 'ほっこり・かわいい', swatch: ['#f9e4c5', '#df5747', '#4e80ad'] },
+      { id: 'simple-fuku', name: 'シンプル福来', style: 'シンプル・上質', swatch: ['#f7f0e2', '#a63128', '#df7a82'] },
+    ],
   },
   {
     id: 'hinamatsuri',
@@ -56,10 +67,21 @@ export const EVENTS = [
     title: 'ひな祭り',
     shortTitle: 'ひな祭り',
     subtitle: '桃の花とぼんぼりの灯りで春を祝う',
-    status: 'planned',
+    status: 'ready',
     accent: '#c05b7b',
     bgTint: 'linear-gradient(135deg, #fff0f4 0%, #f9dce5 100%)',
-    plannedDesigns: ['雅和紙', '桃色ほっこり', 'シンプル春の祝い'],
+    defaultMessage: 0,
+    messages: [
+      '健やかなご成長と、笑顔あふれる春をお祈りしています。',
+      '桃の花のように、明るく優しい毎日が続きますように。',
+      'ご家族皆さまで、あたたかな桃の節句をお過ごしください。',
+      '新しい季節の訪れに、心からの祝福を贈ります。',
+    ],
+    designs: [
+      { id: 'miyabi-washi', name: '雅和紙', style: '和モダン・上質', swatch: ['#f6e1e8', '#f5a6bf', '#8dc792'] },
+      { id: 'peach-hokkori', name: '桃色ほっこり', style: 'ほっこり・かわいい', swatch: ['#fcdbe6', '#2c6f6d', '#d94e7a'] },
+      { id: 'simple-spring', name: 'シンプル春の祝い', style: 'シンプル・上質', swatch: ['#fbf3f2', '#d46288', '#8dc290'] },
+    ],
   },
   {
     id: 'graduation',
@@ -68,10 +90,22 @@ export const EVENTS = [
     title: '卒業・修了',
     shortTitle: '卒業・修了',
     subtitle: '学び舎の思い出と、新しい門出への祝福',
-    status: 'planned',
+    status: 'ready',
     accent: '#1e3a5f',
     bgTint: 'linear-gradient(135deg, #f8f0f3 0%, #e7eef6 100%)',
-    plannedDesigns: ['満開の桜', '紺金・上質', '黒板と桜', 'シンプル祝福'],
+    defaultMessage: 0,
+    messages: [
+      'ご卒業おめでとうございます。新しいステージでのご活躍を応援しています。',
+      'これまでの努力に大きな拍手を。笑顔あふれる未来へ羽ばたいてください。',
+      'たくさんの思い出を胸に、次の春もあなたらしく歩めますように。',
+      'ご家族の皆さまにも心よりお祝い申し上げます。輝かしい門出を祈って。',
+    ],
+    designs: [
+      { id: 'sakura-bloom', name: '満開の桜', style: '王道・華やか', swatch: ['#87bae3', '#f7b2c8', '#1e3a5f'] },
+      { id: 'navy-gold-formal', name: '紺金・上質', style: '学校向け・上質', swatch: ['#0d2038', '#f0cc75', '#9c2d38'] },
+      { id: 'chalkboard-sakura', name: '黒板と桜', style: '学校現場・温もり', swatch: ['#1f4435', '#f9bfd2', '#ffd98c'] },
+      { id: 'simple-blessing', name: 'シンプル祝福', style: 'シンプル・和紙', swatch: ['#faf4ee', '#f2d68a', '#f5a6bf'] },
+    ],
   },
   {
     id: 'entrance',
@@ -80,10 +114,21 @@ export const EVENTS = [
     title: '入学・進級・新生活',
     shortTitle: '入学・新生活',
     subtitle: '新しい春の一歩へ、応援の気持ちを',
-    status: 'planned',
+    status: 'ready',
     accent: '#d0738e',
     bgTint: 'linear-gradient(135deg, #fff5f7 0%, #e6f3fb 100%)',
-    plannedDesigns: ['桜と青空', '和モダン祝い', 'かわいい新一年生'],
+    defaultMessage: 0,
+    messages: [
+      'ご入学・ご進級おめでとうございます。実り多い毎日になりますように。',
+      '新しい出会いと発見が、たくさんの笑顔につながりますように。',
+      '新生活のスタートに、心からのエールを贈ります。無理せず楽しんでください。',
+      '希望あふれる春の門出を、心よりお祝い申し上げます。',
+    ],
+    designs: [
+      { id: 'sakura-bluesky', name: '桜と青空', style: '王道・華やか', swatch: ['#68afe6', '#f7b7cb', '#c7e2b8'] },
+      { id: 'wamodern-iwai', name: '和モダン祝い', style: '和モダン・上質', swatch: ['#fbf3e6', '#b83c3c', '#e5c36c'] },
+      { id: 'cute-first-grader', name: 'かわいい新一年生', style: 'ほっこり・かわいい', swatch: ['#eef6fd', '#f7cc3b', '#d9453c'] },
+    ],
   },
   {
     id: 'kodomonohi',
@@ -227,6 +272,10 @@ export function getRecommendedEvent(date = new Date()) {
   if (m === 12 && d <= 25) return getReadyEvent('christmas');
   if (m === 12 && d >= 26) return getReadyEvent('new-years-eve');
   if (m === 1) return getReadyEvent('new-year');
+  if (m === 2) return getReadyEvent('setsubun');
+  if (m === 3 && d <= 3) return getReadyEvent('hinamatsuri');
+  if (m === 3 && d >= 4) return getReadyEvent('graduation');
+  if (m === 4) return getReadyEvent('entrance');
   const byMonth = READY_EVENTS.find((ev) => ev.month === m);
   return byMonth || getReadyEvent('new-year');
 }
