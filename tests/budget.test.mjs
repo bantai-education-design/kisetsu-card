@@ -19,13 +19,14 @@ test('viewer initial payload stays well under 80KB budget for every ready theme'
     sizeOf('core/catalog.js') +
     sizeOf('core/params.js') +
     sizeOf('core/ga4.js') +
-    sizeOf('core/engine.js');
+    sizeOf('core/engine.js') +
+    sizeOf('core/surprise.js');
 
   for (const ev of READY_EVENTS) {
     const htmlBytes = sizeOf(`e/${ev.id}/index.html`);
     for (const d of ev.designs) {
       const themeBytes = sizeOf(`themes/${ev.id}/${d.id}.js`);
-      const total = htmlBytes + sharedBytes + themeBytes;
+      const total = htmlBytes + sharedBytes + themeBytes + sizeOf(`themes/${ev.id}/flyer.js`);
       assert.ok(
         total <= MAX_VIEWER_BYTES,
         `${ev.id}/${d.id} raw total ${total} bytes exceeds ${MAX_VIEWER_BYTES}`
@@ -44,6 +45,13 @@ test('all OGP images exist and stay within 65KB', () => {
     'hinamatsuri.jpg',
     'graduation.jpg',
     'entrance.jpg',
+    'winter-greeting.jpg',
+    'kodomonohi.jpg',
+    'tanabata.jpg',
+    'summer.jpg',
+    'autumn-moon.jpg',
+    'halloween.jpg',
+    'autumn-thanks.jpg',
   ];
   for (const name of names) {
     const s = sizeOf(`og/${name}`);

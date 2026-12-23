@@ -1,0 +1,1 @@
+export default '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" aria-hidden="true"><path d="M2 70L78 30" stroke="#bfe0ff" stroke-width="5" stroke-linecap="round" opacity=".7"/><path d="M14 76L84 40" stroke="#fff" stroke-width="2" opacity=".6"/><polygon points="92,4 99,22 118,23 103,35 108,54 92,43 76,54 81,35 66,23 85,22" fill="#ffe58f"/></svg>';

@@ -1,5 +1,5 @@
 // 年間行事マスターカタログ（正月から大晦日まで14行事）
-// Phase 1 は年末年始3行事（各3デザイン＝9種）を ready として公開し、他11行事は順次追加。
+// 全14行事を公開対象（ready）として収録する。
 
 export const EVENTS = [
   {
@@ -32,10 +32,21 @@ export const EVENTS = [
     title: '成人の日・冬の便り',
     shortTitle: '冬の便り',
     subtitle: '寒さの中で、温かな言葉と門出を祝う',
-    status: 'planned',
+    status: 'ready',
     accent: '#3e6285',
     bgTint: 'linear-gradient(135deg, #eef4fa 0%, #dae6f2 100%)',
-    plannedDesigns: ['雪月夜', '紅白祝賀', 'ほっこり冬小物'],
+    defaultMessage: 0,
+    messages: [
+      '寒さの中にも、あたたかな笑顔があふれる毎日でありますように。',
+      'ご成人おめでとうございます。新しい一歩を心から応援しています。',
+      '寒中お見舞い申し上げます。どうぞお体を大切にお過ごしください。',
+      '冬の澄んだ空のように、晴れやかな日々をお祈りしています。',
+    ],
+    designs: [
+      { id: 'snow-moon', name: '雪月夜', style: '王道・上質', swatch: ['#0a1834', '#2b5180', '#f6d57a'] },
+      { id: 'kouhaku', name: '紅白祝賀', style: '華やか・門出', swatch: ['#8e1b22', '#d4493c', '#c22f2f'] },
+      { id: 'winter-cozy', name: 'ほっこり冬小物', style: 'ほっこり・かわいい', swatch: ['#3a4a6b', '#d99c7c', '#f4e3c1'] },
+    ],
   },
   {
     id: 'setsubun',
@@ -137,10 +148,22 @@ export const EVENTS = [
     title: 'こどもの日・春の感謝',
     shortTitle: 'こどもの日',
     subtitle: '五月晴れの空と、日頃のありがとうを',
-    status: 'planned',
+    status: 'ready',
     accent: '#2b6cb0',
     bgTint: 'linear-gradient(135deg, #eef7fc 0%, #e6f4ea 100%)',
-    plannedDesigns: ['五月晴れ鯉のぼり', '和風兜・菖蒲', 'かわいい鯉', '感謝の花束'],
+    defaultMessage: 0,
+    messages: [
+      'すくすくと、のびのびと、大きく育ちますように。',
+      '五月の風のように、さわやかで元気な毎日を。',
+      'いつも本当にありがとう。感謝の気持ちを贈ります。',
+      'ご家族皆さまで、笑顔いっぱいの連休をお過ごしください。',
+    ],
+    designs: [
+      { id: 'koinobori-sky', name: '五月晴れ鯉のぼり', style: '王道・華やか', swatch: ['#3f8fd6', '#cdeeff', '#fff1c4'] },
+      { id: 'kabuto-shobu', name: '和風兜・菖蒲', style: '和モダン・上質', swatch: ['#14324a', '#3f7268', '#e0b860'] },
+      { id: 'cute-koi', name: 'かわいい鯉', style: 'ほっこり・かわいい', swatch: ['#8fd3f4', '#fdf2d0', '#e0533f'] },
+      { id: 'thanks-bouquet', name: '感謝の花束', style: '感謝・やさしい', swatch: ['#f7d9df', '#fff6e8', '#fff1c4'] },
+    ],
   },
   {
     id: 'tanabata',
@@ -149,10 +172,21 @@ export const EVENTS = [
     title: '七夕',
     shortTitle: '七夕',
     subtitle: '天の川に願いを込めて届ける夏の夜',
-    status: 'planned',
+    status: 'ready',
     accent: '#1d4e89',
     bgTint: 'linear-gradient(135deg, #edf2fb 0%, #d8e2f6 100%)',
-    plannedDesigns: ['紺碧の天の川', '和風笹飾り', 'かわいい織姫彦星'],
+    defaultMessage: 0,
+    messages: [
+      'あなたの願いごとが、星に届いて叶いますように。',
+      '今夜は一緒に空を見上げているような気持ちで、便りを贈ります。',
+      'また会える日を楽しみにしています。お元気でお過ごしください。',
+      '皆さまの毎日が、星のように明るく輝きますように。',
+    ],
+    designs: [
+      { id: 'milky-way', name: '紺碧の天の川', style: '王道・上質', swatch: ['#050d2b', '#1d3f75', '#f6d57a'] },
+      { id: 'sasa-wagara', name: '和風笹飾り', style: '和モダン・上質', swatch: ['#0e2a3b', '#2b6a66', '#f3d27a'] },
+      { id: 'cute-stars', name: 'かわいい織姫彦星', style: 'ほっこり・かわいい', swatch: ['#2a2463', '#8a6fc2', '#ffb3c7'] },
+    ],
   },
   {
     id: 'summer',
@@ -161,10 +195,22 @@ export const EVENTS = [
     title: '暑中見舞い・夏祭り',
     shortTitle: '暑中・夏祭り',
     subtitle: '花火と風鈴で、涼やかな夏の便りを',
-    status: 'planned',
+    status: 'ready',
     accent: '#0f766e',
     bgTint: 'linear-gradient(135deg, #e6f6f4 0%, #fef3c7 100%)',
-    plannedDesigns: ['夜空の大花火', '涼風・金魚と風鈴', 'スイカと海', '残暑お見舞い'],
+    defaultMessage: 0,
+    messages: [
+      '暑中お見舞い申し上げます。涼やかなひとときになりますように。',
+      '暑さの折、どうぞお体を大切にお過ごしください。',
+      '楽しい夏の思い出が、たくさん生まれますように。',
+      '残暑お見舞い申し上げます。実りの秋まで、お健やかに。',
+    ],
+    designs: [
+      { id: 'fireworks-night', name: '夜空の大花火', style: '王道・華やか', swatch: ['#050b24', '#24336b', '#ff7b72'] },
+      { id: 'kingyo-furin', name: '涼風・金魚と風鈴', style: '涼やか・上質', swatch: ['#bfe8f2', '#f2fbfd', '#ffd966'] },
+      { id: 'suika-umi', name: 'スイカと海', style: '元気・かわいい', swatch: ['#2f9be0', '#d8f4ff', '#2f7fd0'] },
+      { id: 'late-summer', name: '残暑お見舞い', style: '夕暮れ・情緒', swatch: ['#3d3470', '#f29a6b', '#ffd98c'] },
+    ],
   },
   {
     id: 'autumn-moon',
@@ -173,10 +219,21 @@ export const EVENTS = [
     title: '敬老の日・十五夜',
     shortTitle: '敬老・十五夜',
     subtitle: '満月と感謝の心を、穏やかに贈る',
-    status: 'planned',
+    status: 'ready',
     accent: '#9a7127',
     bgTint: 'linear-gradient(135deg, #fdf8e7 0%, #f0e8d2 100%)',
-    plannedDesigns: ['十五夜・金月', '鶴亀・敬老和紙', 'ほっこり月見団子'],
+    defaultMessage: 0,
+    messages: [
+      'いつまでもお元気で、笑顔でいてください。',
+      '長年のご恩に、心からの感謝を贈ります。',
+      '美しいお月さまのように、穏やかな毎日でありますように。',
+      'これからもどうぞ長生きして、たくさんお話を聞かせてください。',
+    ],
+    designs: [
+      { id: 'jugoya-gold', name: '十五夜・金月', style: '王道・上質', swatch: ['#0b1533', '#39406e', '#f6d57a'] },
+      { id: 'tsurukame-washi', name: '鶴亀・敬老和紙', style: '敬老・和紙', swatch: ['#f3ead8', '#e6d3ae', '#e8c46a'] },
+      { id: 'tsukimi-dango', name: 'ほっこり月見団子', style: 'ほっこり・かわいい', swatch: ['#1f2b55', '#8a6a86', '#f6d57a'] },
+    ],
   },
   {
     id: 'halloween',
@@ -185,10 +242,21 @@ export const EVENTS = [
     title: 'ハロウィン・秋の実り',
     shortTitle: 'ハロウィン',
     subtitle: '灯りをともして楽しむ、秋の小さな驚き',
-    status: 'planned',
+    status: 'ready',
     accent: '#c05621',
     bgTint: 'linear-gradient(135deg, #fff3e6 0%, #f3e4d7 100%)',
-    plannedDesigns: ['夜のランタン', '秋色パステル', 'かわいいおばけ'],
+    defaultMessage: 0,
+    messages: [
+      '楽しいハロウィンを。笑顔のいたずらをお届けします。',
+      'お菓子のように甘くて楽しい一日になりますように。',
+      '秋の実りと一緒に、たくさんの幸せが訪れますように。',
+      'ちょっとびっくりしましたか。元気でいてくださいね。',
+    ],
+    designs: [
+      { id: 'night-lantern', name: '夜のランタン', style: '王道・華やか', swatch: ['#140b2e', '#4a2463', '#ff9b2f'] },
+      { id: 'autumn-pastel', name: '秋色パステル', style: 'やさしい・上質', swatch: ['#f9d9c2', '#d9cdf0', '#ffd27a'] },
+      { id: 'cute-ghost', name: 'かわいいおばけ', style: 'ほっこり・かわいい', swatch: ['#1d1850', '#5b4a9e', '#5b2d82'] },
+    ],
   },
   {
     id: 'autumn-thanks',
@@ -197,10 +265,21 @@ export const EVENTS = [
     title: '紅葉・感謝の便り',
     shortTitle: '紅葉・感謝',
     subtitle: '色づく季節に、温かいねぎらいを込めて',
-    status: 'planned',
+    status: 'ready',
     accent: '#b4432a',
     bgTint: 'linear-gradient(135deg, #fff1eb 0%, #f7dfd4 100%)',
-    plannedDesigns: ['錦秋もみじ和柄', '温もり感謝カード', 'シンプル季節の便り'],
+    defaultMessage: 0,
+    messages: [
+      'いつも支えてくださり、本当にありがとうございます。',
+      '色づく季節に、日頃の感謝を込めてお便りします。',
+      '朝晩冷える頃となりました。どうぞご自愛ください。',
+      'おつかれさまです。温かい秋のひとときをお過ごしください。',
+    ],
+    designs: [
+      { id: 'momiji-wagara', name: '錦秋もみじ和柄', style: '和モダン・上質', swatch: ['#3a1210', '#8a2f1f', '#ffd27a'] },
+      { id: 'warm-thanks', name: '温もり感謝カード', style: '感謝・やさしい', swatch: ['#f7e3c8', '#f2b98a', '#fff0c8'] },
+      { id: 'simple-letter', name: 'シンプル季節の便り', style: 'シンプル・上質', swatch: ['#fbf6ee', '#efe1cc', '#f2d394'] },
+    ],
   },
   {
     id: 'christmas',
@@ -276,6 +355,9 @@ export function getRecommendedEvent(date = new Date()) {
   if (m === 3 && d <= 3) return getReadyEvent('hinamatsuri');
   if (m === 3 && d >= 4) return getReadyEvent('graduation');
   if (m === 4) return getReadyEvent('entrance');
+  if (m === 7 && d <= 7) return getReadyEvent('tanabata');
+  if (m === 6) return getReadyEvent('tanabata');
+  if (m === 7 || m === 8) return getReadyEvent('summer');
   const byMonth = READY_EVENTS.find((ev) => ev.month === m);
   return byMonth || getReadyEvent('new-year');
 }
