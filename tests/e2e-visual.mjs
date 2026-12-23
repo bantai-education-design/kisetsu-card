@@ -166,7 +166,7 @@ async function run() {
         await vPage.locator('.kc-app.stage-2').waitFor();
         await vPage.waitForTimeout(750);
 
-        if (ev.id === 'new-year' && d.id === 'kinpaku-wamodern') {
+        if (await vPage.locator('.kw-ume').count()) {
           const umePos = await vPage.evaluate(() => {
             const s = document.querySelector('.kc-scene-stage').getBoundingClientRect();
             const u = document.querySelector('.kw-ume').getBoundingClientRect();
