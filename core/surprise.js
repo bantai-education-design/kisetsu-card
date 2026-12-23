@@ -1,4 +1,3 @@
-// 驚きの山場。利用者の文字列は textContent のみで描画する。
 
 const CSS = `
 .kc-app.is-charging .kc-scene-stage{animation:kc-shake .09s linear infinite,kc-charge .8s ease-in forwards}
@@ -22,10 +21,9 @@ const CSS = `
 
 const CHARGE_MS = 800;
 const FINALE_MS = 4400;
-// [遅延ms, 横位置, 縦位置]
 const WAVES = [[0, 0.5, 0.42], [420, 0.2, 0.26], [800, 0.8, 0.22], [1300, 0.5, 0.16], [1900, 0.25, 0.4], [2300, 0.75, 0.36]];
 
-export function createSurprise({ root, eventId, title, recipient, burst, parseSvg, flyerUrl }) {
+export function createSurprise({ root, eventId, title, recipient, burst, parseSvg, flyerUrl, pop }) {
   const style = document.createElement('style');
   style.textContent = CSS;
   document.head.appendChild(style);
@@ -63,6 +61,7 @@ export function createSurprise({ root, eventId, title, recipient, burst, parseSv
       flyer.appendChild(img);
     } else if (flyerSvg && !root.querySelector('.kc-art')) flyer.appendChild(parseSvg(flyerSvg));
     layer.appendChild(flyer);
+    if (pop) pop(layer);
 
     const banner = el('div', 'kc-banner');
     if (recipient) banner.appendChild(el('span', 'kc-banner-to', `${recipient}さんへ`));
@@ -81,12 +80,11 @@ export function createSurprise({ root, eventId, title, recipient, burst, parseSv
       if (layer) layer.remove();
       layer = null;
       root.classList.remove('is-finale');
-    }, FINALE_MS);
+    }, pop ? 8800 : FINALE_MS);
   }
 
   return {
     cancel,
-    // ためを作ってから onReveal を呼ぶ
     play(onReveal) {
       cancel();
       root.classList.add('is-charging');

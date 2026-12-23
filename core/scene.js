@@ -24,6 +24,15 @@ const CSS = `
 @keyframes kc-rise{from{transform:none;opacity:1}to{transform:translate(14px,-90px);opacity:0}}
 @keyframes kc-bob{50%{transform:translate(3%,-12%)}}
 @keyframes kc-sleigh{0%{transform:none}35%{transform:translate(230%,-130%) scale(1.3);opacity:1}36%{opacity:0;transform:translate(230%,-130%)}37%{opacity:0;transform:translate(-190%,230%) scale(2)}38%{opacity:1}72%{transform:translate(45%,120%) scale(2.1)}100%{transform:none}}
+.kc-pop-out{position:absolute;left:50%;top:50%;width:min(104vw,74dvh);translate:-50% -50%;filter:drop-shadow(0 0 22px #ffe9a8) drop-shadow(0 18px 18px #000a);animation:kc-leap 4.6s cubic-bezier(.3,.7,.4,1) both}
+.kc-ring{position:absolute;left:50%;top:78%;width:40px;height:40px;margin:-20px;border:6px solid #ffe9a8;border-radius:50%;animation:kc-ring .9s ease-out both}
+.kc-fx .kc-banner{top:auto;bottom:5%;z-index:1;animation-delay:4.4s}
+.kc-app.kc-app.is-finale .kc-reveal{transition-delay:7.5s,7.5s;pointer-events:none}
+.kc-app.kc-app.is-finale .kc-stage-wrap,.kc-app.kc-app.is-finale .kc-scene-stage{transition-delay:7.5s}
+.kc-app.is-finale .kc-scene-stage{animation:kc-quake .5s linear .25s 2}
+@keyframes kc-leap{0%{transform:translateY(34dvh) scale(.04) rotate(-35deg)}11%{transform:translateY(-9dvh) scale(1.3) rotate(9deg)}17%{transform:translateY(2dvh) scale(.9) rotate(-6deg)}23%{transform:scale(1.08) rotate(3deg)}36%{transform:translateY(-3dvh) scale(1) rotate(-5deg)}49%{transform:scale(1.07) rotate(5deg)}62%{transform:translateY(-3dvh) scale(1) rotate(-4deg)}76%{transform:scale(1.02);opacity:1}84%{transform:translateY(3dvh) scale(.82);opacity:1}100%{transform:translateY(8dvh) scale(3.4) rotate(6deg);opacity:0}}
+@keyframes kc-ring{to{transform:scale(22);opacity:0;border-width:1px}}
+@keyframes kc-quake{0%,100%{translate:0}20%{translate:-9px 5px}40%{translate:8px -6px}60%{translate:-6px -3px}80%{translate:5px 4px}}
 .is-motion-paused .kc-live,.is-motion-paused .kc-live *{animation:none!important}
 .is-motion-paused .kc-spark,.is-motion-paused .kc-snow{display:none}
 `;
@@ -33,6 +42,17 @@ const node = (tag, className) => {
   el.className = className;
   return el;
 };
+
+// 贈り物の中から大きく飛び出す絵。驚きの演出の層に足す
+export function createPop(url) {
+  const img = new Image();
+  img.src = url;
+  img.alt = '';
+  img.className = 'kc-pop-out';
+  return (layer) => {
+    layer.append(node('div', 'kc-ring'), img);
+  };
+}
 
 // parts: [種類, 横%, 縦%, 幅%, 高さ%, 遅れ秒]
 export function buildLiveScene(img, parts, artUrl) {
