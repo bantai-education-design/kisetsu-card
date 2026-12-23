@@ -4,6 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { READY_EVENTS } from '../core/catalog.js';
+import { ART } from '../core/art.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MAX_VIEWER_BYTES = 80 * 1024;
@@ -27,7 +28,8 @@ test('viewer initial payload stays well under 80KB budget for every ready theme'
     const htmlBytes = sizeOf(`e/${ev.id}/index.html`);
     for (const d of ev.designs) {
       const themeBytes = sizeOf(`themes/${ev.id}/${d.id}.js`);
-      const total = htmlBytes + sharedBytes + themeBytes + sizeOf(`themes/${ev.id}/flyer.js`);
+      const sceneBytes = (ART[ev.id] || '').split(' ').includes(d.id) ? sizeOf('core/scene.js') : 0;
+      const total = htmlBytes + sharedBytes + sceneBytes + themeBytes + sizeOf(`themes/${ev.id}/flyer.js`);
       assert.ok(
         total <= MAX_VIEWER_BYTES,
         `${ev.id}/${d.id} raw total ${total} bytes exceeds ${MAX_VIEWER_BYTES}`
