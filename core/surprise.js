@@ -80,7 +80,7 @@ export function createSurprise({ root, eventId, title, recipient, burst, parseSv
       if (layer) layer.remove();
       layer = null;
       root.classList.remove('is-finale');
-    }, pop ? 8800 : FINALE_MS);
+    }, pop ? pop.ms : FINALE_MS);
   }
 
   return {

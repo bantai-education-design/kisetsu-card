@@ -540,7 +540,7 @@ export async function bootCardViewer(eventId) {
     burst: particles.burst,
     parseSvg: parseTrustedSvg,
     flyerUrl: artNames.includes('flyer') ? artUrl('flyer') : '',
-    pop: scene && artNames.includes(`${state.designId}-pop`) ? scene.createPop(artUrl(`${state.designId}-pop`)) : null,
+    pop: scene && scene.createPop(state.designId, theme.artExtras, artUrl),
   });
 
   function setStage(next) {

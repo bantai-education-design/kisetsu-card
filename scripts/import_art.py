@@ -32,7 +32,10 @@ for src in sorted((ROOT / 'art_src').glob('*.*')):
     print(out.relative_to(ROOT), out.stat().st_size, 'bytes')
 
 found = {}
+# 一覧にはデザインの本体だけを載せる（追加の絵はテーマの artExtras が指定する）
 for f in sorted((ROOT / 'art').glob('*/*.webp')):
+    if f.stem != 'flyer' and not (ROOT / 'themes' / f.parent.name / f'{f.stem}.js').is_file():
+        continue
     found.setdefault(f.parent.name, []).append(f.stem)
 body = ''.join(f"  '{e}': '{' '.join(n)}',\n" for e, n in found.items())
 js = ROOT / 'core' / 'art.js'
