@@ -19,13 +19,15 @@ test('viewer initial payload stays well under 80KB budget for every ready theme'
     sizeOf('core/catalog.js') +
     sizeOf('core/params.js') +
     sizeOf('core/ga4.js') +
-    sizeOf('core/engine.js');
+    sizeOf('core/engine.js') +
+    sizeOf('core/surprise.js') +
+    sizeOf('core/art.js');
 
   for (const ev of READY_EVENTS) {
     const htmlBytes = sizeOf(`e/${ev.id}/index.html`);
     for (const d of ev.designs) {
       const themeBytes = sizeOf(`themes/${ev.id}/${d.id}.js`);
-      const total = htmlBytes + sharedBytes + themeBytes;
+      const total = htmlBytes + sharedBytes + themeBytes + sizeOf(`themes/${ev.id}/flyer.js`);
       assert.ok(
         total <= MAX_VIEWER_BYTES,
         `${ev.id}/${d.id} raw total ${total} bytes exceeds ${MAX_VIEWER_BYTES}`
@@ -35,7 +37,24 @@ test('viewer initial payload stays well under 80KB budget for every ready theme'
 });
 
 test('all OGP images exist and stay within 65KB', () => {
-  for (const name of ['studio.jpg', 'christmas.jpg', 'new-years-eve.jpg', 'new-year.jpg']) {
+  const names = [
+    'studio.jpg',
+    'christmas.jpg',
+    'new-years-eve.jpg',
+    'new-year.jpg',
+    'setsubun.jpg',
+    'hinamatsuri.jpg',
+    'graduation.jpg',
+    'entrance.jpg',
+    'winter-greeting.jpg',
+    'kodomonohi.jpg',
+    'tanabata.jpg',
+    'summer.jpg',
+    'autumn-moon.jpg',
+    'halloween.jpg',
+    'autumn-thanks.jpg',
+  ];
+  for (const name of names) {
     const s = sizeOf(`og/${name}`);
     assert.ok(s > 5000 && s <= MAX_OG_BYTES, `og/${name} size ${s} out of range`);
   }
@@ -71,7 +90,7 @@ test('no unsafe innerHTML/outerHTML/document.write and no double-asterisk emphas
   }
 });
 
-test('SVG themes contain zero ASCII English letters in visible text nodes', () => {
+test('SVG themes contain zero ASCII English letters in visible text nodes and no transform conflicts', () => {
   for (const ev of READY_EVENTS) {
     for (const d of ev.designs) {
       const text = fs.readFileSync(path.join(ROOT, `themes/${ev.id}/${d.id}.js`), 'utf8');
@@ -80,6 +99,13 @@ test('SVG themes contain zero ASCII English letters in visible text nodes', () =
       const textNodes = [...svgMatch[0].matchAll(/<text\b[^>]*>([\s\S]*?)<\/text>/g)].map((m) => m[1]);
       for (const content of textNodes) {
         assert.equal(/[A-Za-z]/.test(content), false, `${ev.id}/${d.id} SVG text has ASCII letters: ${content}`);
+      }
+      // Guard against combining SVG transform attribute and class attribute on the same element
+      const conflicts = [...svgMatch[0].matchAll(/<[a-z]+\b[^>]*\bclass="([^"]+)"[^>]*\btransform="[^"]+"|<[a-z]+\b[^>]*\btransform="[^"]+"[^>]*\bclass="([^"]+)"/g)];
+      for (const m of conflicts) {
+        const cls = (m[1] || m[2] || '').trim();
+        const cssTransform = new RegExp(`\\.${cls}\\s*\\{[^}]*\\btransform\\s*:`);
+        assert.equal(cssTransform.test(text), false, `${ev.id}/${d.id} SVG transform conflicts with CSS transform on .${cls}`);
       }
     }
   }

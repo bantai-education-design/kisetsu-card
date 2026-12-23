@@ -1,0 +1,1 @@
+export default '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" aria-hidden="true"><path d="M34 78V34a26 26 0 0 1 52 0v44l-9-8-9 8-8-8-8 8-9-8z" fill="#f4f0ff"/><circle cx="50" cy="34" r="5" fill="#2a1b3d"/><circle cx="70" cy="34" r="5" fill="#2a1b3d"/><ellipse cx="60" cy="50" rx="6" ry="8" fill="#2a1b3d"/></svg>';

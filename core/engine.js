@@ -8,6 +8,8 @@ import {
   sanitizeLine,
 } from './params.js';
 import { initGA4, trackEvent } from './ga4.js';
+import { createSurprise } from './surprise.js';
+import { ART } from './art.js';
 
 const MOTION_KEY = 'kisetsu.motion.v1';
 
@@ -76,7 +78,7 @@ function createParticleLayer(canvas, spec, isPausedFn) {
     const ox = width * nx;
     const oy = height * ny;
     const colors = spec.burstColors || ['#ffe08a', '#fff6d1', '#f7b267'];
-    const add = Math.min(72 - bursts.length, 38);
+    const add = Math.min(72 - bursts.length, 32);
     for (let i = 0; i < add; i++) {
       const ang = rand(0, Math.PI * 2);
       const spd = rand(40, 190);
@@ -332,7 +334,21 @@ export async function bootCardViewer(eventId) {
   // アスペクト固定ステージ（SVG＋ホットスポット＋動的タグ）
   const stageWrap = createEl('div', 'kc-stage-wrap');
   const sceneStage = createEl('div', 'kc-scene-stage');
-  sceneStage.appendChild(parseTrustedSvg(theme.svg));
+  // art/ に画像があれば絵を差し替える。読み込めないときは元の絵に戻す
+  const artNames = (ART[event.id] || '').split(' ');
+  const artUrl = (name) => new URL(`../art/${event.id}/${name}.webp`, import.meta.url).href;
+  if (artNames.includes(state.designId)) {
+    // 画像に合わせたタップ位置と案内。絵の上の送り主札は出さない
+    if (theme.artPrompts) [theme.prompts.step1, theme.prompts.step2] = theme.artPrompts;
+    theme = { ...theme, hotspots: theme.artHotspots || theme.hotspots, stageTag: null };
+    const img = createEl('img', 'kc-art');
+    img.alt = `${event.title}のイラスト`;
+    img.onerror = () => img.replaceWith(parseTrustedSvg(theme.svg));
+    img.src = artUrl(state.designId);
+    sceneStage.appendChild(img);
+  } else {
+    sceneStage.appendChild(parseTrustedSvg(theme.svg));
+  }
 
   let stageTagEl = null;
   if (theme.stageTag && state.sender) {
@@ -520,6 +536,16 @@ export async function bootCardViewer(eventId) {
     particles.refresh();
   }
 
+  const surprise = createSurprise({
+    root,
+    eventId: event.id,
+    title: theme.prompts.revealTitle,
+    recipient: state.recipient,
+    burst: particles.burst,
+    parseSvg: parseTrustedSvg,
+    flyerUrl: artNames.includes('flyer') ? artUrl('flyer') : '',
+  });
+
   function setStage(next) {
     stage = next;
     root.classList.remove('stage-0', 'stage-1', 'stage-2');
@@ -539,7 +565,6 @@ export async function bootCardViewer(eventId) {
       hint.textContent = theme.prompts.step2;
       particles.burst(theme.hotspots[0].x / 100, theme.hotspots[0].y / 100);
     } else if (stage === 2) {
-      particles.burst(0.5, 0.36);
       if (!revealTracked) {
         revealTracked = true;
         trackEvent('kisetsu_card_reveal', {
@@ -557,10 +582,17 @@ export async function bootCardViewer(eventId) {
   });
 
   hs2.addEventListener('click', () => {
-    setStage(2);
+    if (paused) {
+      setStage(2);
+      return;
+    }
+    hs2.hidden = true;
+    hint.textContent = 'おや…？';
+    surprise.play(() => setStage(2));
   });
 
   replayBtn.addEventListener('click', () => {
+    surprise.cancel();
     setStage(0);
     hs1.focus({ preventScroll: true });
   });
@@ -571,6 +603,7 @@ export async function bootCardViewer(eventId) {
       localStorage.setItem(MOTION_KEY, paused ? 'paused' : 'play');
     } catch (e) {}
     syncMotionUi();
+    if (paused) stopSurprise();
   });
 
   if (reduceMq.addEventListener) {
@@ -578,8 +611,16 @@ export async function bootCardViewer(eventId) {
       if (ev.matches) {
         paused = true;
         syncMotionUi();
+        stopSurprise();
       }
     });
+  }
+
+  // 演出中に動きを止めたら、すぐメッセージを表示する
+  function stopSurprise() {
+    const charging = root.classList.contains('is-charging');
+    surprise.cancel();
+    if (charging) setStage(2);
   }
 
   syncMotionUi();
