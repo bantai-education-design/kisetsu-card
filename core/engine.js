@@ -1,4 +1,3 @@
-// 共通2タップ演出エンジン＋軽量単一2D Canvas粒子＋リレー共有ドロワー
 import { getReadyEvent } from './catalog.js';
 import {
   LIMITS,
@@ -30,7 +29,6 @@ function parseTrustedSvg(svgMarkup) {
   return document.importNode(root, true);
 }
 
-// 軽量単一2D Canvas粒子システム（30fps間引き・DPR上限1.5・非表示タブ自動停止）
 function createParticleLayer(canvas, spec, isPausedFn) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return { burst() {}, refresh() {}, destroy() {} };
@@ -307,7 +305,6 @@ export async function bootCardViewer(eventId) {
   canvas.setAttribute('aria-hidden', 'true');
   root.appendChild(canvas);
 
-  // 上部バー
   const topBar = createEl('div', 'kc-top-bar');
   const studioUrl = new URL('../../', window.location.href).href;
   const backLink = createEl('a', 'kc-chip', 'カードを作る');
@@ -320,7 +317,6 @@ export async function bootCardViewer(eventId) {
   topBar.append(backLink, motionBtn);
   root.appendChild(topBar);
 
-  // 導入テキスト（Stage 0）
   const intro = createEl('div', 'kc-intro');
   intro.id = 'kc-intro';
   if (state.sender) {
@@ -331,21 +327,21 @@ export async function bootCardViewer(eventId) {
   }
   root.appendChild(intro);
 
-  // アスペクト固定ステージ（SVG＋ホットスポット＋動的タグ）
   const stageWrap = createEl('div', 'kc-stage-wrap');
   const sceneStage = createEl('div', 'kc-scene-stage');
-  // art/ に画像があれば絵を差し替える。読み込めないときは元の絵に戻す
   const artNames = (ART[event.id] || '').split(' ');
   const artUrl = (name) => new URL(`../art/${event.id}/${name}.webp`, import.meta.url).href;
+  let scene = null;
   if (artNames.includes(state.designId)) {
-    // 画像に合わせたタップ位置と案内。絵の上の送り主札は出さない
+    scene = await import('./scene.js');
     if (theme.artPrompts) [theme.prompts.step1, theme.prompts.step2] = theme.artPrompts;
     theme = { ...theme, hotspots: theme.artHotspots || theme.hotspots, stageTag: null };
     const img = createEl('img', 'kc-art');
     img.alt = `${event.title}のイラスト`;
-    img.onerror = () => img.replaceWith(parseTrustedSvg(theme.svg));
     img.src = artUrl(state.designId);
-    sceneStage.appendChild(img);
+    const live = scene.buildLiveScene(img, theme.artScene || [], artUrl);
+    img.onerror = () => live.replaceWith(parseTrustedSvg(theme.svg));
+    sceneStage.appendChild(live);
   } else {
     sceneStage.appendChild(parseTrustedSvg(theme.svg));
   }
@@ -383,14 +379,12 @@ export async function bootCardViewer(eventId) {
   stageWrap.appendChild(sceneStage);
   root.appendChild(stageWrap);
 
-  // 下部ヒント
   const hint = createEl('div', 'kc-hint', theme.prompts.step1);
   hint.id = 'kc-hint';
   hint.setAttribute('role', 'status');
   hint.setAttribute('aria-live', 'polite');
   root.appendChild(hint);
 
-  // Stage 2 メッセージ＆リレーパネル
   const reveal = createEl('section', 'kc-reveal');
   reveal.id = 'kc-reveal';
   reveal.setAttribute('aria-label', 'カードメッセージ');
@@ -413,7 +407,6 @@ export async function bootCardViewer(eventId) {
     reveal.appendChild(fromEl);
   }
 
-  // リレー作成フォーム
   const relay = createEl('details', 'kc-relay');
   const relaySummary = createEl('summary', 'kc-relay-summary', '自分の名前で作って送る');
   const relayBody = createEl('div', 'kc-relay-body');
@@ -525,8 +518,11 @@ export async function bootCardViewer(eventId) {
 
   reveal.append(actions, relay, disclaimer);
   root.appendChild(reveal);
+  if (scene) scene.setupViewing(root, reveal, actions);
+  if (window.ResizeObserver) {
+    new ResizeObserver(() => root.style.setProperty('--kc-reveal-h', `${reveal.offsetHeight}px`)).observe(reveal);
+  }
 
-  // 状態更新関数
   const particles = createParticleLayer(canvas, theme.particles || {}, () => paused);
 
   function syncMotionUi() {
@@ -544,10 +540,12 @@ export async function bootCardViewer(eventId) {
     burst: particles.burst,
     parseSvg: parseTrustedSvg,
     flyerUrl: artNames.includes('flyer') ? artUrl('flyer') : '',
+    pop: scene && artNames.includes(`${state.designId}-pop`) ? scene.createPop(artUrl(`${state.designId}-pop`)) : null,
   });
 
   function setStage(next) {
     stage = next;
+    root.classList.remove('is-viewing');
     root.classList.remove('stage-0', 'stage-1', 'stage-2');
     root.classList.add(`stage-${stage}`);
     hs1.hidden = stage !== 0;
@@ -616,7 +614,6 @@ export async function bootCardViewer(eventId) {
     });
   }
 
-  // 演出中に動きを止めたら、すぐメッセージを表示する
   function stopSurprise() {
     const charging = root.classList.contains('is-charging');
     surprise.cancel();

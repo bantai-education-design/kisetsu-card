@@ -1,9 +1,8 @@
-// 2回目のタップ後の「驚きの山場」：ため → 光 → 行事の主役が横切る → 大見出し → 連続バースト
-// 絵はすべて固定の信頼済みSVG。利用者の文字列は textContent のみで描画する。
 
 const CSS = `
 .kc-app.is-charging .kc-scene-stage{animation:kc-shake .09s linear infinite,kc-charge .8s ease-in forwards}
-.kc-app.is-finale .kc-reveal{transition-delay:2.3s,2.3s}
+.kc-app.is-finale .kc-reveal{transition-delay:3.6s,3.6s}
+.kc-app.is-finale .kc-stage-wrap,.kc-app.is-finale .kc-scene-stage{transition-delay:3.6s}
 .kc-fx{position:fixed;inset:0;z-index:28;pointer-events:none;overflow:hidden}
 .kc-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff 0%,#fff6d5 35%,rgba(255,240,190,0) 75%);animation:kc-flash .9s ease-out forwards}
 .kc-flyer{position:absolute;top:30%;left:0;width:min(62vw,340px);filter:drop-shadow(0 0 14px rgba(255,220,130,.95)) drop-shadow(0 3px 6px rgba(0,0,0,.45));animation:kc-fly 2.8s cubic-bezier(.3,.55,.6,.45) .25s both}
@@ -21,11 +20,10 @@ const CSS = `
 `;
 
 const CHARGE_MS = 800;
-const FINALE_MS = 3300;
-// [遅延ms, 横位置, 縦位置]
+const FINALE_MS = 4400;
 const WAVES = [[0, 0.5, 0.42], [420, 0.2, 0.26], [800, 0.8, 0.22], [1300, 0.5, 0.16], [1900, 0.25, 0.4], [2300, 0.75, 0.36]];
 
-export function createSurprise({ root, eventId, title, recipient, burst, parseSvg, flyerUrl }) {
+export function createSurprise({ root, eventId, title, recipient, burst, parseSvg, flyerUrl, pop }) {
   const style = document.createElement('style');
   style.textContent = CSS;
   document.head.appendChild(style);
@@ -63,6 +61,7 @@ export function createSurprise({ root, eventId, title, recipient, burst, parseSv
       flyer.appendChild(img);
     } else if (flyerSvg && !root.querySelector('.kc-art')) flyer.appendChild(parseSvg(flyerSvg));
     layer.appendChild(flyer);
+    if (pop) pop(layer);
 
     const banner = el('div', 'kc-banner');
     if (recipient) banner.appendChild(el('span', 'kc-banner-to', `${recipient}さんへ`));
@@ -81,12 +80,11 @@ export function createSurprise({ root, eventId, title, recipient, burst, parseSv
       if (layer) layer.remove();
       layer = null;
       root.classList.remove('is-finale');
-    }, FINALE_MS);
+    }, pop ? 8800 : FINALE_MS);
   }
 
   return {
     cancel,
-    // ためを作ってから onReveal を呼ぶ
     play(onReveal) {
       cancel();
       root.classList.add('is-charging');
