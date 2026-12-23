@@ -3,7 +3,7 @@
 作成日: 2026-12-22
 リポジトリ: `bantai-education-design/kisetsu-card`
 公開URL: https://bantai-education-design.github.io/kisetsu-card/
-ステータス: Phase 1 公開済み（Phase 2・3 実装済み、公開は承認待ち）
+ステータス: Phase 1 公開済み（Phase 2・3 公開済み）
 
 ---
 
