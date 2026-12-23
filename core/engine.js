@@ -9,6 +9,7 @@ import {
 } from './params.js';
 import { initGA4, trackEvent } from './ga4.js';
 import { createSurprise } from './surprise.js';
+import { ART } from './art.js';
 
 const MOTION_KEY = 'kisetsu.motion.v1';
 
@@ -333,7 +334,18 @@ export async function bootCardViewer(eventId) {
   // アスペクト固定ステージ（SVG＋ホットスポット＋動的タグ）
   const stageWrap = createEl('div', 'kc-stage-wrap');
   const sceneStage = createEl('div', 'kc-scene-stage');
-  sceneStage.appendChild(parseTrustedSvg(theme.svg));
+  // art/ に画像があれば絵を差し替える。読み込めないときは元の絵に戻す
+  const artNames = (ART[event.id] || '').split(' ');
+  const artUrl = (name) => new URL(`../art/${event.id}/${name}.webp`, import.meta.url).href;
+  if (artNames.includes(state.designId)) {
+    const img = createEl('img', 'kc-art');
+    img.alt = `${event.title}のイラスト`;
+    img.onerror = () => img.replaceWith(parseTrustedSvg(theme.svg));
+    img.src = artUrl(state.designId);
+    sceneStage.appendChild(img);
+  } else {
+    sceneStage.appendChild(parseTrustedSvg(theme.svg));
+  }
 
   let stageTagEl = null;
   if (theme.stageTag && state.sender) {
@@ -528,6 +540,7 @@ export async function bootCardViewer(eventId) {
     recipient: state.recipient,
     burst: particles.burst,
     parseSvg: parseTrustedSvg,
+    flyerUrl: artNames.includes('flyer') ? artUrl('flyer') : '',
   });
 
   function setStage(next) {

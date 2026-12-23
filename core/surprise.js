@@ -7,7 +7,7 @@ const CSS = `
 .kc-fx{position:fixed;inset:0;z-index:28;pointer-events:none;overflow:hidden}
 .kc-flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff 0%,#fff6d5 35%,rgba(255,240,190,0) 75%);animation:kc-flash .9s ease-out forwards}
 .kc-flyer{position:absolute;top:30%;left:0;width:min(62vw,340px);filter:drop-shadow(0 0 14px rgba(255,220,130,.95)) drop-shadow(0 3px 6px rgba(0,0,0,.45));animation:kc-fly 2.8s cubic-bezier(.3,.55,.6,.45) .25s both}
-.kc-flyer svg{display:block;width:100%;height:auto}
+.kc-flyer svg,.kc-flyer img{display:block;width:100%;height:auto}
 .kc-banner{position:absolute;left:4%;right:4%;top:12%;text-align:center;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-weight:700;color:#fff;text-shadow:0 0 6px #7a2b10,0 0 18px #c9601e,0 3px 10px rgba(0,0,0,.7);animation:kc-banner-out .5s ease 2.5s forwards}
 .kc-banner-to{display:block;font-size:clamp(20px,6vw,30px);animation:kc-pop .6s cubic-bezier(.2,1.6,.4,1) .2s both;overflow-wrap:anywhere}
 .kc-banner-title{display:block;margin-top:6px;font-size:clamp(26px,9vw,56px);line-height:1.3;color:#ffe58f}
@@ -25,12 +25,13 @@ const FINALE_MS = 3300;
 // [遅延ms, 横位置, 縦位置]
 const WAVES = [[0, 0.5, 0.42], [420, 0.2, 0.26], [800, 0.8, 0.22], [1300, 0.5, 0.16], [1900, 0.25, 0.4], [2300, 0.75, 0.36]];
 
-export function createSurprise({ root, eventId, title, recipient, burst, parseSvg }) {
+export function createSurprise({ root, eventId, title, recipient, burst, parseSvg, flyerUrl }) {
   const style = document.createElement('style');
   style.textContent = CSS;
   document.head.appendChild(style);
   let flyerSvg = '';
-  import(`../themes/${eventId}/flyer.js`).then((m) => { flyerSvg = m.default; }).catch(() => {});
+  if (flyerUrl) new Image().src = flyerUrl;
+  else import(`../themes/${eventId}/flyer.js`).then((m) => { flyerSvg = m.default; }).catch(() => {});
   let timers = [];
   let layer = null;
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
@@ -55,7 +56,12 @@ export function createSurprise({ root, eventId, title, recipient, burst, parseSv
     layer.appendChild(el('div', 'kc-flash'));
 
     const flyer = el('div', 'kc-flyer');
-    if (flyerSvg) flyer.appendChild(parseSvg(flyerSvg));
+    if (flyerUrl) {
+      const img = el('img', '');
+      img.src = flyerUrl;
+      img.alt = '';
+      flyer.appendChild(img);
+    } else if (flyerSvg) flyer.appendChild(parseSvg(flyerSvg));
     layer.appendChild(flyer);
 
     const banner = el('div', 'kc-banner');

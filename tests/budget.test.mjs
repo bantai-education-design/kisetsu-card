@@ -20,7 +20,8 @@ test('viewer initial payload stays well under 80KB budget for every ready theme'
     sizeOf('core/params.js') +
     sizeOf('core/ga4.js') +
     sizeOf('core/engine.js') +
-    sizeOf('core/surprise.js');
+    sizeOf('core/surprise.js') +
+    sizeOf('core/art.js');
 
   for (const ev of READY_EVENTS) {
     const htmlBytes = sizeOf(`e/${ev.id}/index.html`);
