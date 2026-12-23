@@ -31,6 +31,11 @@ export default {
     revealTitle: '心温まるクリスマスを',
     revealFromPrefix: '感謝をこめて、',
   },
+  artHotspots: [
+    { x: 50, y: 10, w: 24, h: 14, label: '星をタップして明かりを灯す' },
+    { x: 50, y: 87, w: 34, h: 16, label: '贈り物をタップして開く' },
+  ],
+  artPrompts: ['星をタップ', '贈り物をタップ'],
   hotspots: [
     { x: 50, y: 31.5, w: 22, h: 16, label: 'キャンドルの炎をタップして灯りを広げる' },
     { x: 50, y: 76.5, w: 38, h: 16, label: 'リボンの封筒をタップして開く' },

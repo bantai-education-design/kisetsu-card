@@ -411,6 +411,8 @@ function buildHtml(card) {
 
 try {
   for (const card of CARDS) {
+    // クリスマスは挿絵から作った画像を使う
+    if (card.file === 'christmas.jpg') continue;
     const htmlPath = path.join(tmpDir, `${card.file}.html`);
     const pngPath = path.join(tmpDir, `${card.file}.png`);
     const jpgPath = path.join(OUT_DIR, card.file);

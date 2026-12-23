@@ -338,6 +338,9 @@ export async function bootCardViewer(eventId) {
   const artNames = (ART[event.id] || '').split(' ');
   const artUrl = (name) => new URL(`../art/${event.id}/${name}.webp`, import.meta.url).href;
   if (artNames.includes(state.designId)) {
+    // 画像に合わせたタップ位置と案内。絵の上の送り主札は出さない
+    if (theme.artPrompts) [theme.prompts.step1, theme.prompts.step2] = theme.artPrompts;
+    theme = { ...theme, hotspots: theme.artHotspots || theme.hotspots, stageTag: null };
     const img = createEl('img', 'kc-art');
     img.alt = `${event.title}のイラスト`;
     img.onerror = () => img.replaceWith(parseTrustedSvg(theme.svg));

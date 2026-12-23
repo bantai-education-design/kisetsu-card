@@ -61,7 +61,7 @@ export function createSurprise({ root, eventId, title, recipient, burst, parseSv
       img.src = flyerUrl;
       img.alt = '';
       flyer.appendChild(img);
-    } else if (flyerSvg) flyer.appendChild(parseSvg(flyerSvg));
+    } else if (flyerSvg && !root.querySelector('.kc-art')) flyer.appendChild(parseSvg(flyerSvg));
     layer.appendChild(flyer);
 
     const banner = el('div', 'kc-banner');

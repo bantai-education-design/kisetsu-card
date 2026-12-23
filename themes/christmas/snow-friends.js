@@ -31,6 +31,11 @@ export default {
     revealTitle: 'ハッピークリスマス！',
     revealFromPrefix: '笑顔をこめて、',
   },
+  artHotspots: [
+    { x: 50, y: 10, w: 24, h: 14, label: '星をタップして明かりを灯す' },
+    { x: 50, y: 83, w: 34, h: 16, label: '贈り物をタップして開く' },
+  ],
+  artPrompts: ['星をタップ', '贈り物をタップ'],
   hotspots: [
     { x: 50, y: 19, w: 22, h: 14, label: '夜空の星をタップする' },
     { x: 50, y: 78.5, w: 30, h: 15, label: '赤い贈り物をタップして開く' },

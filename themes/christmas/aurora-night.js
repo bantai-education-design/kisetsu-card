@@ -27,10 +27,15 @@ export default {
     step2: '赤いプレゼントをタップ',
     senderTagPrefix: '送り主：',
     introLead: 'さんからクリスマスのカードが届きました',
-    introGeneric: 'ツリーの星をタップして、聖夜の灯りをともしましょう',
+    introGeneric: '星をタップして、聖夜の灯りをともしましょう',
     revealTitle: 'メリークリスマス！',
     revealFromPrefix: '心をこめて、',
   },
+  artHotspots: [
+    { x: 50, y: 9, w: 24, h: 14, label: '星をタップして明かりを灯す' },
+    { x: 50, y: 86, w: 34, h: 16, label: '贈り物をタップして開く' },
+  ],
+  artPrompts: ['星をタップ', '贈り物をタップ'],
   hotspots: [
     { x: 50, y: 21, w: 22, h: 14, label: 'ツリーの星をタップして明かりを灯す' },
     { x: 50, y: 76.5, w: 30, h: 16, label: '赤いプレゼントをタップして開く' },

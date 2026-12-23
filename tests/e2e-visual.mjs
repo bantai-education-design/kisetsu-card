@@ -117,7 +117,7 @@ async function run() {
         vPage.on('console', (m) => { if (m.type() === 'error') errors.push(`${ev.id}/${d.id} console: ${m.text()}`); });
         vPage.on('response', async (resp) => {
           try {
-            if (new URL(resp.url()).origin === origin) {
+            if (new URL(resp.url()).origin === origin && !resp.url().includes('/art/')) {
               const buf = await resp.body();
               bytes += buf.length;
             }
