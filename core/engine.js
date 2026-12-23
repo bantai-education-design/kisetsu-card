@@ -551,6 +551,8 @@ export async function bootCardViewer(eventId) {
     hs1.hidden = stage !== 0;
     hs2.hidden = stage !== 1;
     reveal.setAttribute('aria-hidden', stage === 2 ? 'false' : 'true');
+    // 絵を全部見せてから、ボタンを押した人にメッセージを出す
+    if (scene && stage === 2) root.classList.add('is-viewing');
     if (stageTagEl) {
       const showAt = theme.stageTag.showAtStage ?? 1;
       stageTagEl.classList.toggle('is-visible', stage >= showAt);

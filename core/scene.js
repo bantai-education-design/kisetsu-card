@@ -30,11 +30,6 @@ const CSS = `
 .kc-puff{position:absolute;left:50%;top:50%;width:44vw;max-width:260px;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,#fff 55%,#e9e4f5cc 72%,#0000);z-index:1;animation:kc-puff 1.1s ease-out 2.15s both}
 .kc-word{position:absolute;left:0;right:0;top:11%;z-index:2;text-align:center;font:900 clamp(44px,15vw,90px) sans-serif;color:#fff;-webkit-text-stroke:3px #6a2c91;paint-order:stroke fill;animation:kc-word 1.5s ease-out 2.25s both}
 .kc-fly-by{position:absolute;left:0;top:8%;width:min(76vw,440px);z-index:2;filter:drop-shadow(0 0 16px #ffe9a8);animation:kc-cross 3.2s ease-in-out 3.4s both}
-.kc-long .kc-banner{animation-delay:6.2s}
-.kc-long .kc-banner-to{animation-delay:2.9s}
-.kc-long .kc-banner-title{font-size:clamp(21px,5.8vw,52px);text-wrap:balance;animation:kc-pop .6s cubic-bezier(.2,1.6,.4,1) 3s both}
-.kc-long .kc-banner-title span{animation:none}
-.kc-app.kc-app.is-finale:has(.kc-long) .kc-reveal,.kc-app.kc-app.is-finale:has(.kc-long) .kc-stage-wrap,.kc-app.kc-app.is-finale:has(.kc-long) .kc-scene-stage{transition-delay:9.3s}
 .kc-live>.kc-drift{inset:auto;border-radius:0;animation:kc-drift 11s linear infinite}
 @keyframes kc-before{0%{transform:translateY(34dvh) scale(.04) rotate(-35deg)}22%{transform:translateY(-7dvh) scale(1.2) rotate(9deg)}34%{transform:scale(.92) rotate(-6deg)}46%{transform:scale(1.05)}58%{transform:rotate(-12deg)}66%{transform:rotate(12deg)}74%{transform:rotate(-16deg) scale(1.03)}82%{transform:rotate(14deg) scale(.9,1.12);opacity:1}92%{transform:rotateY(720deg) scale(.6);opacity:1}100%{transform:rotateY(1080deg) scale(.1);opacity:0}}
 @keyframes kc-changed{0%{transform:scale(.1) rotate(-540deg);opacity:0}5%{opacity:1}18%{transform:scale(1.3) rotate(9deg)}26%{transform:scale(.9) rotate(-6deg)}34%{transform:scale(1.07)}48%{transform:translateY(-4dvh) rotate(-6deg)}62%{transform:rotate(6deg) scale(1.05)}72%{transform:none;opacity:1}82%{transform:translateY(3dvh) scale(.82);opacity:1}100%{transform:translateY(8dvh) scale(3.4) rotate(6deg);opacity:0}}
@@ -43,13 +38,14 @@ const CSS = `
 @keyframes kc-cross{0%{transform:translate(-110%,24dvh) scale(.5) rotate(-8deg)}45%{transform:translate(14vw,6dvh) scale(1.15)}60%{transform:translate(20vw,4dvh) scale(1.2) rotate(4deg)}100%{transform:translate(115vw,-16dvh) scale(.7) rotate(-10deg)}}
 @keyframes kc-drift{from{left:-50%;transform:translateY(20%)}50%{transform:translateY(-20%)}to{left:115%;transform:translateY(20%)}}
 .kc-ring{position:absolute;left:50%;top:78%;width:40px;height:40px;margin:-20px;border:6px solid #ffe9a8;border-radius:50%;animation:kc-ring .9s ease-out both}
-.kc-fx .kc-banner{top:auto;bottom:5%;z-index:1;animation-delay:4.4s}
-.kc-app.kc-app.is-finale .kc-reveal{transition-delay:7.5s,7.5s;pointer-events:none}
-.kc-app.kc-app.is-finale .kc-stage-wrap,.kc-app.kc-app.is-finale .kc-scene-stage{transition-delay:7.5s}
 .kc-app.is-finale .kc-scene-stage{animation:kc-quake .5s linear .25s 2}
 @keyframes kc-leap{0%{transform:translateY(34dvh) scale(.04) rotate(-35deg)}11%{transform:translateY(-9dvh) scale(1.3) rotate(9deg)}17%{transform:translateY(2dvh) scale(.9) rotate(-6deg)}23%{transform:scale(1.08) rotate(3deg)}36%{transform:translateY(-3dvh) scale(1) rotate(-5deg)}49%{transform:scale(1.07) rotate(5deg)}62%{transform:translateY(-3dvh) scale(1) rotate(-4deg)}76%{transform:scale(1.02);opacity:1}84%{transform:translateY(3dvh) scale(.82);opacity:1}100%{transform:translateY(8dvh) scale(3.4) rotate(6deg);opacity:0}}
 @keyframes kc-ring{to{transform:scale(22);opacity:0;border-width:1px}}
 @keyframes kc-quake{0%,100%{translate:0}20%{translate:-9px 5px}40%{translate:8px -6px}60%{translate:-6px -3px}80%{translate:5px 4px}}
+.kc-fx .kc-banner{display:none}
+.kc-app.is-finale .kc-back{display:none}
+.kc-app.stage-2.is-viewing .kc-stage-wrap{bottom:64px}
+.kc-app.stage-2.is-viewing .kc-scene-stage{--kc-avail-h:calc(100dvh - 130px)}
 .is-motion-paused .kc-live,.is-motion-paused .kc-live *{animation:none!important}
 .is-motion-paused .kc-spark,.is-motion-paused .kc-snow{display:none}
 `;
@@ -137,7 +133,7 @@ export function setupViewing(root, reveal, actions) {
   view.textContent = '絵を大きく見る';
   const back = node('button', 'kc-chip kc-back');
   back.type = 'button';
-  back.textContent = 'メッセージを表示';
+  back.textContent = 'メッセージを読む';
   view.addEventListener('click', () => {
     root.classList.add('is-viewing');
     back.focus({ preventScroll: true });

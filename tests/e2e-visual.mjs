@@ -175,6 +175,8 @@ async function run() {
           assert.equal(umePos.ok, true, `kinpaku-wamodern .kw-ume escaped center: ${JSON.stringify(umePos)}`);
         }
 
+        assert.equal(await vPage.locator('#kc-reveal').isVisible(), false, `${ev.id}/${d.id} message covers art`);
+        await vPage.locator('.kc-back').click();
         const fromText = await vPage.locator('#kc-reveal-from').innerText();
         assert.ok(fromText.includes('山田太郎'), `${ev.id}/${d.id} sender name missing in reveal`);
 
