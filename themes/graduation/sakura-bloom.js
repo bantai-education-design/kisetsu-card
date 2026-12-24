@@ -25,7 +25,7 @@ export default {
   },
   prompts: {
     step1: '桜の花をタップ',
-    step2: '証書の筒をタップ',
+    step2: '贈り物の箱をタップ',
     senderTagPrefix: '送り主：',
     introLead: 'さんから卒業のお祝いカードが届きました',
     introGeneric: '桜の花をタップして、桜の門出をお祝いしましょう',
@@ -33,17 +33,17 @@ export default {
     revealFromPrefix: '応援をこめて、',
   },
   hotspots: [
-    { x: 50, y: 10, w: 34, h: 16, label: '桜の花をタップ' },
-    { x: 45, y: 84, w: 38, h: 18, label: '証書の筒をタップ' },
+    { x: 50, y: 14, w: 44, h: 18, label: '桜の花をタップ' },
+    { x: 50, y: 85, w: 38, h: 17, label: '贈り物の箱をタップ' },
   ],
   // 絵の動き: [種類, 横%, 縦%, 幅%, 高さ%, 遅れ秒]
   artScene: [
-    ['glow', 50, 10, 70],
-    ['star', 50, 4, 22, 0, 0.3],
-    ['star', 18, 42, 8, 0, 0.8],
-    ['star', 82, 36, 7, 0, 1.5],
-    ['star', 74, 70, 8, 0, 0.5],
-    ['star', 26, 66, 6, 0, 1.1],
+    ['glow', 50, 14, 60],
+    ['star', 50, 9, 20, 0, 0.3],
+    ['star', 14, 40, 7, 0, 0.8],
+    ['star', 86, 34, 6, 0, 1.5],
+    ['glow', 50, 85, 38, 0, 0.6],
+    ['star', 58, 79, 7, 0, 1.1],
   ],
   // 画像を読み込めないときだけ使う下地
   svg: `<svg viewBox="0 0 400 620" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="400" height="620" fill="#d8e9f7"/></svg>`,
