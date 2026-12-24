@@ -176,7 +176,8 @@ async function run() {
         }
 
         assert.equal(await vPage.locator('#kc-reveal').isVisible(), false, `${ev.id}/${d.id} message covers art`);
-        await vPage.locator('.kc-back').click();
+        // 飛び出す絵のあと、メッセージは自動で出る
+        await vPage.locator('#kc-reveal').waitFor({ state: 'visible', timeout: 8000 });
         const fromText = await vPage.locator('#kc-reveal-from').innerText();
         assert.ok(fromText.includes('山田太郎'), `${ev.id}/${d.id} sender name missing in reveal`);
 
