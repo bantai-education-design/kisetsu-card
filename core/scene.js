@@ -10,7 +10,7 @@ const CSS = `
 .kc-live>.kc-glow,.kc-live>.kc-star,.kc-live>.kc-spark,.kc-live>.kc-sprite{inset:auto;translate:-50% -50%;border-radius:50%}
 .kc-glow{aspect-ratio:1;background:radial-gradient(closest-side,rgba(255,196,90,.75),rgba(255,150,40,0));mix-blend-mode:screen;animation:kc-flicker 1.3s ease-in-out infinite alternate}
 .kc-star{aspect-ratio:1;background:radial-gradient(closest-side,#fff 8%,rgba(255,230,150,0) 45%),conic-gradient(#0000 0 42deg,#ffe9a8cc 45deg,#0000 48deg 132deg,#ffe9a8cc 135deg,#0000 138deg 222deg,#ffe9a8cc 225deg,#0000 228deg 312deg,#ffe9a8cc 315deg,#0000 318deg);-webkit-mask-image:radial-gradient(closest-side,#000,#0000);mask-image:radial-gradient(closest-side,#000,#0000);mix-blend-mode:screen;animation:kc-twinkle 2.4s ease-in-out infinite}
-.kc-live>.kc-snow{background-image:radial-gradient(circle,#fff 1.6px,#0000 2.6px),radial-gradient(circle,#ffffffcc 1px,#0000 2px);background-size:67px 89px,43px 61px;animation:kc-snow 7s linear infinite}
+.kc-snow i{position:absolute;top:-3%;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 4px #fff;animation:kc-snow linear infinite}
 .kc-spark{width:4px;height:4px;background:#ffd27a;box-shadow:0 0 6px 2px #ff9a3c;animation:kc-rise 2.6s linear infinite}
 .kc-live>.kc-sprite{translate:none;border-radius:0}
 .stage-1 .kc-sprite{animation:kc-bob 2.4s ease-in-out infinite}
@@ -20,7 +20,7 @@ const CSS = `
 @keyframes kc-fire{to{transform:scale(1.04,1.14) skewX(2deg);filter:brightness(1.3)}}
 @keyframes kc-flicker{0%{opacity:.35;scale:.85}60%{opacity:.95;scale:1.08}100%{opacity:.55}}
 @keyframes kc-twinkle{0%,100%{opacity:.15;scale:.55;rotate:0deg}50%{opacity:1;scale:1.15;rotate:25deg}}
-@keyframes kc-snow{to{background-position:67px 623px,-43px 427px}}
+@keyframes kc-snow{30%{translate:var(--a) 0}65%{translate:var(--b) 0}to{top:103%}}
 @keyframes kc-rise{from{transform:none;opacity:1}to{transform:translate(14px,-90px);opacity:0}}
 @keyframes kc-bob{50%{transform:translate(3%,-12%)}}
 @keyframes kc-sleigh{0%{transform:none}35%{transform:translate(230%,-130%) scale(1.3);opacity:1}36%{opacity:0;transform:translate(230%,-130%)}37%{opacity:0;transform:translate(-190%,230%) scale(2)}38%{opacity:1}72%{transform:translate(45%,120%) scale(2.1)}100%{transform:none}}
@@ -111,6 +111,19 @@ export function buildLiveScene(img, parts, artUrl) {
       s.transformOrigin = `${x}% ${y + h * 0.8}%`;
     } else if (type === 'snow') {
       s.clipPath = `inset(${y}% ${100 - x - w}% ${100 - y - h}% ${x}%)`;
+      // 粒ごとに位置・大きさ・速さ・揺れを変え、並んで見えないようにする
+      const r = Math.random;
+      for (let i = 0; i < 55; i += 1) {
+        const flake = el.appendChild(node('i', ''));
+        const f = flake.style;
+        f.left = `${r() * 100}%`;
+        f.width = `${1.5 + r() * r() * 5}px`;
+        f.opacity = 0.35 + r() * 0.65;
+        f.animationDuration = `${7 + r() * 9}s`;
+        f.animationDelay = `${-r() * 16}s`;
+        f.setProperty('--a', `${r() * 48 - 24}px`);
+        f.setProperty('--b', `${r() * 48 - 24}px`);
+      }
     } else {
       s.left = `${x}%`;
       s.top = `${y}%`;
