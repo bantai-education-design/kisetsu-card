@@ -8,7 +8,7 @@ export const ART = {
   'halloween': 'autumn-pastel cute-ghost night-lantern',
   'hinamatsuri': 'miyabi-washi peach-hokkori simple-spring',
   'kodomonohi': 'cute-koi kabuto-shobu koinobori-sky thanks-bouquet',
-  'new-year': 'daruma-happy hatsuhinode kinpaku-wamodern',
+  'new-year': 'daruma-happy hana-midori hatsuhinode heiwa-chikyu hitsuji-takoage kinpaku-wamodern',
   'new-years-eve': 'joya-bell toshikoshi-cozy washi-musubi',
   'setsubun': 'cute-oni-otafuku simple-fuku traditional-wagara',
   'summer': 'fireworks-night kingyo-furin late-summer suika-umi',

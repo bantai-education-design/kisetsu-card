@@ -1,0 +1,51 @@
+export default {
+  id: 'hana-midori',
+  eventId: 'new-year',
+  name: '花と緑の初夢',
+  styleLabel: '明るい・未来',
+  isLight: true,
+  palette: {
+    bg: 'linear-gradient(180deg, #fff3d6 0%, #eef7dc 50%, #dcefc4 100%)',
+    bgSolid: '#eef7dc',
+    accent: '#3f8a3a',
+    cardBg: 'rgba(255, 253, 245, 0.94)',
+    cardBorder: 'rgba(63, 138, 58, 0.36)',
+    cardText: '#24301f',
+    subText: '#56634d',
+    btnBg: '#3f8a3a',
+    btnText: '#ffffff',
+    ringColor: '#e6a93a',
+  },
+  particles: {
+    ambient: 'petal',
+    ambientColor: '#f4a6b8',
+    accentColor: '#ffe08a',
+    burstColors: ['#f4a6b8', '#ffe08a', '#8cc66e', '#ffffff'],
+    count: 34,
+  },
+  prompts: {
+    step1: '朝日をタップ',
+    step2: '贈り物の箱をタップ',
+    introLead: 'さんから花と緑の新年カードが届きました',
+    introGeneric: '朝日をタップして、花と緑の初夢をのぞきましょう',
+    revealTitle: 'あけましておめでとうございます',
+    revealFromPrefix: '本年もよろしく、',
+  },
+  hotspots: [
+    { x: 50, y: 10, w: 26, h: 14, label: '朝日をタップ' },
+    { x: 50, y: 80, w: 32, h: 15, label: '贈り物の箱をタップ' },
+  ],
+  artExtras: ['pop', 'henge', 'fly'],
+  // 絵の動き: [種類, 横%, 縦%, 幅%, 高さ%, 遅れ秒]
+  artScene: [
+    ['glow', 50, 10, 42],
+    ['star', 50, 7, 20, 0, 0.3],
+    ['star', 14, 40, 7, 0, 0.8],
+    ['star', 86, 34, 6, 0, 1.5],
+    ['glow', 50, 80, 32, 0, 0.6],
+    ['star', 58, 75, 7, 0, 1.1],
+    ['drift', 0, 30, 30, 'hana-midori-fly'],
+  ],
+  // 画像を読み込めないときだけ使う下地
+  svg: `<svg viewBox="0 0 400 620" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="400" height="620" fill="#eef7dc"/></svg>`,
+};

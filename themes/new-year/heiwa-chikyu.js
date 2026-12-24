@@ -1,0 +1,51 @@
+export default {
+  id: 'heiwa-chikyu',
+  eventId: 'new-year',
+  name: '平和な地球',
+  styleLabel: '静か・願い',
+  palette: {
+    bg: 'linear-gradient(180deg, #0d1b3a 0%, #1d3a6b 55%, #0d1b3a 100%)',
+    bgSolid: '#13294b',
+    accent: '#f2d27a',
+    cardBg: 'rgba(14, 28, 58, 0.90)',
+    cardBorder: 'rgba(242, 210, 122, 0.46)',
+    cardText: '#f6f8fc',
+    subText: '#d4ddee',
+    btnBg: '#3d8fd1',
+    btnText: '#ffffff',
+    ringColor: '#f2d27a',
+  },
+  particles: {
+    ambient: 'gold',
+    ambientColor: '#f6e3a4',
+    accentColor: '#ffffff',
+    burstColors: ['#f2d27a', '#ffffff', '#7cc0f0', '#9fd58a'],
+    count: 36,
+  },
+  prompts: {
+    step1: '光る星をタップ',
+    step2: '贈り物の箱をタップ',
+    introLead: 'さんから平和を願う新年のカードが届きました',
+    introGeneric: '光る星をタップして、平和な地球の初夢をのぞきましょう',
+    revealTitle: 'あけましておめでとうございます',
+    revealFromPrefix: '平和を願って、',
+  },
+  hotspots: [
+    { x: 50, y: 10, w: 26, h: 14, label: '光る星をタップ' },
+    { x: 49, y: 85, w: 30, h: 14, label: '贈り物の箱をタップ' },
+  ],
+  artExtras: ['pop', 'henge', 'fly'],
+  // 絵の動き: [種類, 横%, 縦%, 幅%, 高さ%, 遅れ秒]
+  artScene: [
+    ['glow', 50, 10, 44],
+    ['star', 50, 7, 22, 0, 0.3],
+    ['star', 12, 30, 7, 0, 0.8],
+    ['star', 88, 22, 6, 0, 1.5],
+    ['star', 16, 70, 6, 0, 2.1],
+    ['glow', 49, 85, 30, 0, 0.6],
+    ['star', 57, 80, 7, 0, 1.1],
+    ['drift', 0, 18, 30, 'heiwa-chikyu-fly'],
+  ],
+  // 画像を読み込めないときだけ使う下地
+  svg: `<svg viewBox="0 0 400 620" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="400" height="620" fill="#13294b"/></svg>`,
+};
