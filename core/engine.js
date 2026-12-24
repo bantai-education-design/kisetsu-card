@@ -552,19 +552,21 @@ export async function bootCardViewer(eventId) {
     hs2.hidden = stage !== 1;
     reveal.setAttribute('aria-hidden', stage === 2 ? 'false' : 'true');
     // 絵を全部見せてから、ボタンを押した人にメッセージを出す
-    if (scene && stage === 2) root.classList.add('is-viewing');
+    if (scene && stage === 2 && !paused) root.classList.add('is-viewing');
     if (stageTagEl) {
       const showAt = theme.stageTag.showAtStage ?? 1;
       stageTagEl.classList.toggle('is-visible', stage >= showAt);
     }
+    hint.classList.remove('kc-nudge');
     if (stage === 0) {
-      hint.textContent = theme.prompts.step1;
+      hint.textContent = `①${theme.prompts.step1}してね`;
       relay.open = false;
       qrBox.hidden = true;
     } else if (stage === 1) {
-      hint.textContent = theme.prompts.step2;
+      hint.textContent = `②${theme.prompts.step2}してね`;
       particles.burst(theme.hotspots[0].x / 100, theme.hotspots[0].y / 100);
     } else if (stage === 2) {
+      hint.textContent = '③メッセージが届きました';
       if (!revealTracked) {
         revealTracked = true;
         trackEvent('kisetsu_card_reveal', {
@@ -576,7 +578,27 @@ export async function bootCardViewer(eventId) {
     }
   }
 
+  function beam() {
+    if (paused) return;
+    const [a, b] = theme.hotspots;
+    const w = sceneStage.offsetWidth / 100;
+    const h = sceneStage.offsetHeight / 100;
+    const line = createEl('i', 'kc-beam');
+    line.style.cssText = `left:${a.x}%;top:${a.y}%;width:${Math.hypot((b.x - a.x) * w, (b.y - a.y) * h)}px;rotate:${Math.atan2((b.y - a.y) * h, (b.x - a.x) * w)}rad`;
+    sceneStage.appendChild(line);
+    setTimeout(() => line.remove(), 1500);
+  }
+
+  const nudged = [];
+  sceneStage.addEventListener('click', (ev) => {
+    if (stage > 1 || nudged[stage] || ev.target.closest('.kc-hotspot')) return;
+    nudged[stage] = true;
+    hint.classList.add('kc-nudge');
+  });
+
+  let readTimer = 0;
   hs1.addEventListener('click', () => {
+    beam();
     setStage(1);
     hs2.focus({ preventScroll: true });
   });
@@ -586,12 +608,17 @@ export async function bootCardViewer(eventId) {
       setStage(2);
       return;
     }
+    const r = hs2.getBoundingClientRect();
     hs2.hidden = true;
     hint.textContent = 'おや…？';
-    surprise.play(() => setStage(2));
+    surprise.play(() => {
+      setStage(2);
+      if (scene) readTimer = setTimeout(() => root.classList.remove('is-viewing', 'is-finale'), 2400);
+    }, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
   });
 
   replayBtn.addEventListener('click', () => {
+    clearTimeout(readTimer);
     surprise.cancel();
     setStage(0);
     hs1.focus({ preventScroll: true });
