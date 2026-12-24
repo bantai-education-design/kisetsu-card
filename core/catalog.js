@@ -23,6 +23,9 @@ export const EVENTS = [
       { id: 'hatsuhinode', name: '初日の出と富士', style: '王道・華やか', swatch: ['#1e3a5f', '#e76f51', '#f6d57a'] },
       { id: 'kinpaku-wamodern', name: '紺金・和モダン賀正', style: '和モダン・上質', swatch: ['#0f2540', '#c8a15a', '#f7f1e1'] },
       { id: 'daruma-happy', name: '福だるまとおみくじ', style: 'ほっこり・かわいい', swatch: ['#b83227', '#f7e6c4', '#f2b84b'] },
+      { id: 'hitsuji-takoage', name: '羊と凧あげ・羽根つき', style: '元気・あそび', swatch: ['#2f6fb3', '#ffffff', '#c0392b'] },
+      { id: 'hana-midori', name: '花と緑の初夢', style: '明るい・未来', swatch: ['#3f8a3a', '#fff3d6', '#f4a6b8'] },
+      { id: 'heiwa-chikyu', name: '平和な地球', style: '静か・願い', swatch: ['#13294b', '#3d8fd1', '#f2d27a'] },
     ],
   },
   {

@@ -1,0 +1,52 @@
+export default {
+  id: 'hitsuji-takoage',
+  eventId: 'new-year',
+  name: '羊と凧あげ・羽根つき',
+  styleLabel: '元気・あそび',
+  isLight: true,
+  palette: {
+    bg: 'linear-gradient(180deg, #cfe6f7 0%, #eef6fb 55%, #ffffff 100%)',
+    bgSolid: '#e4f1fa',
+    accent: '#c0392b',
+    cardBg: 'rgba(255, 255, 255, 0.94)',
+    cardBorder: 'rgba(192, 57, 43, 0.34)',
+    cardText: '#1f2a36',
+    subText: '#4d5b6a',
+    btnBg: '#c0392b',
+    btnText: '#ffffff',
+    ringColor: '#e0a526',
+  },
+  particles: {
+    ambient: 'snow',
+    ambientColor: '#ffffff',
+    accentColor: '#ffe08a',
+    burstColors: ['#c0392b', '#f2b84b', '#2f6fb3', '#ffffff'],
+    count: 34,
+  },
+  prompts: {
+    step1: 'お日さまをタップ',
+    step2: '贈り物の箱をタップ',
+    introLead: 'さんから未年のカードが届きました',
+    introGeneric: 'お日さまをタップして、羊たちのお正月をのぞきましょう',
+    revealTitle: 'あけましておめでとうございます',
+    revealFromPrefix: '本年もよろしく、',
+  },
+  hotspots: [
+    { x: 49, y: 9, w: 26, h: 14, label: 'お日さまをタップ' },
+    { x: 50, y: 84, w: 30, h: 15, label: '贈り物の箱をタップ' },
+  ],
+  artExtras: ['pop', 'henge', 'fly'],
+  // 絵の動き: [種類, 横%, 縦%, 幅%, 高さ%, 遅れ秒]
+  artScene: [
+    ['glow', 49, 9, 40],
+    ['star', 49, 6, 20, 0, 0.3],
+    ['star', 14, 40, 7, 0, 0.8],
+    ['star', 86, 34, 6, 0, 1.5],
+    ['glow', 50, 84, 30, 0, 0.6],
+    ['star', 58, 79, 7, 0, 1.1],
+    ['snow', 0, 0, 100, 70],
+    ['drift', 0, 20, 30, 'hitsuji-takoage-fly'],
+  ],
+  // 画像を読み込めないときだけ使う下地
+  svg: `<svg viewBox="0 0 400 620" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="400" height="620" fill="#e4f1fa"/></svg>`,
+};
